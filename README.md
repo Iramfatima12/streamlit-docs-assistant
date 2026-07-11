@@ -15,9 +15,9 @@ A RAG-powered chatbot that answers questions about Streamlit using official docu
 - **UI:** Streamlit
 - **Data:** Scraped from docs.streamlit.io
 
-## Live Demo
-[Link yahan aayega deployment ke baad]
 
+## Live Demo
+https://app-docs-assistant-auahwgxpcs2kfbqesyftx2.streamlit.app/
 ## Run Locally
 \`\`\`bash
 pip install -r requirements.txt
