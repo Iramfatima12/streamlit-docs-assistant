@@ -1,0 +1,9 @@
+$ streamlit help
+$ streamlit help
+Print the available commands for the Streamlit CLI tool. This command is equivalent to executing streamlit --help.
+streamlit --help
+Syntax
+streamlit help
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

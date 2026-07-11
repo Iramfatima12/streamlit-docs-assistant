@@ -1,0 +1,9 @@
+$ streamlit version
+$ streamlit version
+Print Streamlit's version number. This command is equivalent to executing streamlit --version.
+streamlit --version
+Syntax
+streamlit version
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

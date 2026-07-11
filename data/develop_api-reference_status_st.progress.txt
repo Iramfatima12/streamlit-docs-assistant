@@ -1,0 +1,37 @@
+st.progress
+Display a progress bar.
+ st.progress(value, text=None, width="stretch")
+
+value
+(int or float)
+
+0 <= value <= 100 for int
+0.0 <= value <= 1.0 for float
+
+text
+(str or None)
+
+A message to display above the progress bar. The text can optionally
+contain GitHub-flavored Markdown of the following types: Bold, Italics,
+Strikethroughs, Inline Code, Links, and Images. Images display like
+icons, with a max height equal to the font height.
+Unsupported Markdown elements are unwrapped so only their children
+(text contents) render. Common block-level Markdown (headings,
+lists, blockquotes) is automatically escaped and displays as
+literal text in labels.
+See the body parameter of st.markdown for additional,
+supported Markdown directives.
+
+width
+("stretch" or int)
+
+The width of the progress element. This can be one of the following:
+"stretch" (default): The width of the element matches the
+width of the parent container.
+An integer specifying the width in pixels: The element has a
+fixed width. If the specified width is greater than the width of
+the parent container, the width of the element matches the width
+of the parent container.
+Here is an example of a progress bar increasing over time and disappearing when it reaches completion:
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

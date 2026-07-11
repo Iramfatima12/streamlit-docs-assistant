@@ -1,0 +1,6 @@
+st.balloons
+Draw celebratory balloons.
+ st.balloons()
+...then watch your app and get ready for a celebration!
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

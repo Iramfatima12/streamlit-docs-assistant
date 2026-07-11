@@ -1,0 +1,24 @@
+Navigation and pages
+Configure the available pages in a multipage app.
+st.navigation({
+    "Your account" : [log_out, settings],
+    "Reports" : [overview, usage],
+    "Tools" : [search]
+})
+
+Define a page in a multipage app.
+home = st.Page(
+    "home.py",
+    title="Home",
+    icon=":material/home:"
+)
+
+Display a link to another page in a multipage app.
+st.page_link("app.py", label="Home", icon="🏠")
+st.page_link("pages/profile.py", label="Profile")
+
+Programmatically navigates to a specified page.
+st.switch_page("pages/my_page.py")
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

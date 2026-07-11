@@ -1,0 +1,8 @@
+$ streamlit cache clear
+$ streamlit cache clear
+Clear persisted files from the on-disk Streamlit cache, if present.
+Syntax
+streamlit cache clear
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

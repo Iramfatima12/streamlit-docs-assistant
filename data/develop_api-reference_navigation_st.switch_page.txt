@@ -1,0 +1,54 @@
+st.switch_page
+Programmatically switch the current page in a multipage app.
+When st.switch_page is called, the current page execution stops and
+the specified page runs as if the user clicked on it in the navigation
+menu. The specified page must be recognized by Streamlit's multipage
+architecture. Arbitrary Python scripts and URLs can't be passed to
+st.switch_page.
+ st.switch_page(page, *, query_params=None)
+
+page
+(str, Path, or StreamlitPage)
+
+The page to switch to. This can be one of the following values:
+Path to a Python file: The path can be a string or pathlib.Path
+object. It can be absolute or relative to the entrypoint file. The
+Python file must be the source of a page in st.navigation.
+If you are using the pages/ directory instead of
+st.navigation, the Python file must be your entrypoint file or
+a file in the pages/ directory.
+
+Path to a Python file: The path can be a string or pathlib.Path
+object. It can be absolute or relative to the entrypoint file. The
+Python file must be the source of a page in st.navigation.
+If you are using the pages/ directory instead of
+st.navigation, the Python file must be your entrypoint file or
+a file in the pages/ directory.
+StreamlitPage: The source of the StreamlitPage and its
+url_path must match a page defined in st.navigation. The
+StreamlitPage must be internal and can't be defined by a URL.
+Use st.Page to create a StreamlitPage object.
+
+StreamlitPage: The source of the StreamlitPage and its
+url_path must match a page defined in st.navigation. The
+StreamlitPage must be internal and can't be defined by a URL.
+Use st.Page to create a StreamlitPage object.
+To switch to a page defined by a callable, you must use a
+StreamlitPage object.
+
+query_params
+(dict, list of tuples, or None)
+
+Query parameters to apply when navigating to the target page.
+This can be a dictionary or an iterable of key-value tuples. Values can
+be strings or iterables of strings (for repeated keys). When this is
+None (default), all non-embed query parameters are cleared during
+navigation.
+Example 1: Basic usage
+The following example shows how to switch to a different page in a
+multipage app that uses the pages/ directory:
+Example 2: Passing query parameters
+The following example shows how to pass query parameters when switching to a
+different page. This example uses st.navigation to create a multipage app.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

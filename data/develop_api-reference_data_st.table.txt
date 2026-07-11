@@ -1,0 +1,93 @@
+Static tables with st.table are the most basic way to display dataframes. For the majority of cases, we recommend using st.dataframe to display interactive dataframes, and st.data_editor to let users edit dataframes.
+st.table
+st.dataframe
+st.data_editor
+st.table
+Display a static table.
+While st.dataframe is geared towards large datasets and interactive
+data exploration, st.table is useful for displaying small, styled
+tables without sorting or scrolling. For example, st.table may be
+the preferred way to display a confusion matrix or leaderboard.
+Additionally, st.table supports Markdown.
+ st.table(data=None, *, border=True, width="stretch", height="content", hide_index=None, hide_header=None)
+
+data
+(Anything supported by st.dataframe)
+
+The table data.
+All cells including the index and column headers can optionally
+contain GitHub-flavored Markdown. Syntax information can be found
+at: https://github.github.com/gfm.
+See the body parameter of st.markdown for additional,
+supported Markdown directives.
+
+border
+(bool or "horizontal")
+
+Whether to show borders around the table and between cells. This can be one
+of the following:
+True (default): Show borders around the table and between cells.
+False: Don't show any borders.
+"horizontal": Show only horizontal borders between rows.
+
+width
+("stretch", "content", or int)
+
+The width of the table element. This can be one of the following:
+"stretch" (default): The width of the element matches the
+width of the parent container.
+"content": The width of the element matches the width of its
+content, but doesn't exceed the width of the parent container.
+An integer specifying the width in pixels: The element has a
+fixed width. If the specified width is greater than the width of
+the parent container, the width of the element matches the width
+of the parent container.
+Row index columns are sticky only when the content overflows a
+specified integer width. Otherwise, they aren't sticky.
+
+height
+("stretch", "content", or int)
+
+The height of the table element. This can be one of the following:
+"content" (default): The height of the element matches the
+height of its content, showing all rows.
+"stretch": The height of the element expands to fill the
+available vertical space in its parent container. When multiple
+elements with stretch height are in the same container, they
+share the available vertical space evenly.
+An integer specifying the height in pixels: The element has a
+fixed height. If the table content exceeds this height,
+scrolling is enabled with sticky headers.
+
+hide_index
+(bool or None)
+
+Whether to hide the index column. This can be one of the following
+values:
+None (default): Hide the index column if it's a default
+RangeIndex. Show custom indices.
+True: Always hide the index column.
+False: Always show the index column.
+
+hide_header
+(bool or None)
+
+Whether to hide the column header row. This can be one of the
+following values:
+None (default): Auto-hide headers for data formats without
+user-defined column names, like dict, list, and
+numpy.ndarray. Show headers for data with explicit column
+names, like pandas.DataFrame.
+True: Always hide the column header row, including all levels
+of MultiIndex headers.
+False: Always show the column header row.
+Example 1: Display a confusion matrix as a static table
+Example 2: Display a product leaderboard with Markdown and horizontal borders
+Example 3: Display a scrollable table with fixed height
+Example 4: Display key-value data
+Example 5: Display a minimal table without index and headers
+DeltaGenerator.add_rows
+This method does not exist in version 1.58.0 of Streamlit.
+1.58.0
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

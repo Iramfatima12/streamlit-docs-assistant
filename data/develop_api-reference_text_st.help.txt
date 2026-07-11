@@ -1,0 +1,31 @@
+st.help
+Display help and other information for a given object.
+Depending on the type of object that is passed in, this displays the
+object's name, type, value, signature, docstring, and member variables,
+methods — as well as the values/docstring of members and methods.
+ st.help(obj=, *, width="stretch")
+
+obj
+(any)
+
+The object whose information should be displayed. If left
+unspecified, this call will display help for Streamlit itself.
+
+width
+("stretch" or int)
+
+The width of the help element. This can be one of the following:
+"stretch" (default): The width of the element matches the
+width of the parent container.
+An integer specifying the width in pixels: The element has a
+fixed width. If the specified width is greater than the width of
+the parent container, the width of the element matches the width
+of the parent container.
+Don't remember how to initialize a dataframe? Try this:
+Want to quickly check what data type is output by a certain function?
+Try:
+Want to quickly inspect an object? No sweat:
+And if you're using Magic, you can get help for functions, classes,
+and modules without even typing st.help:
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

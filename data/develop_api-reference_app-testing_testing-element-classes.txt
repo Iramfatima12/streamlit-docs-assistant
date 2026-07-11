@@ -1,0 +1,397 @@
+Testing element classes
+st.testing.v1.element_tree.Block
+The Block class has the same methods and attributes as AppTest. A Block instance represents a container of elements just as AppTest represents the entire app. For example, Block.button will produce a WidgetList of Button in the same manner as AppTest.button.
+Block
+AppTest
+Block
+AppTest
+Block.button
+WidgetList
+Button
+AppTest.button
+ChatMessage, Column, and Tab all inherit from Block. For all container classes, parameters of the original element can be obtained as properties. For example, ChatMessage.avatar and Tab.label.
+ChatMessage
+Column
+Tab
+Block
+ChatMessage.avatar
+Tab.label
+st.testing.v1.element_tree.Element
+Element base class for testing.
+This class's methods and attributes are universal for all elements
+implemented in testing. For example, Caption, Code, Text, and
+Title inherit from Element. All widget classes also
+inherit from Element, but have additional methods specific to each
+widget type. See the AppTest class for the full list of supported
+elements.
+For all element classes, parameters of the original element can be obtained
+as properties. For example, Button.label, Caption.help, and
+Toast.icon.
+ st.testing.v1.element_tree.Element(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+value
+
+The value or contents of the element.
+st.testing.v1.element_tree.Button
+A representation of st.button and st.form_submit_button.
+ st.testing.v1.element_tree.Button(proto, root)
+
+click()
+
+Set the value of the button to True.
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the button.
+
+value
+
+The value of the button. (bool)
+st.testing.v1.element_tree.ChatInput
+A representation of st.chat_input.
+ st.testing.v1.element_tree.ChatInput(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the widget.
+
+value
+
+The value of the widget. (str)
+st.testing.v1.element_tree.Checkbox
+A representation of st.checkbox.
+ st.testing.v1.element_tree.Checkbox(proto, root)
+
+check()
+
+Set the value of the widget to True.
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the widget.
+
+uncheck()
+
+Set the value of the widget to False.
+
+value
+
+The value of the widget. (bool)
+st.testing.v1.element_tree.ColorPicker
+A representation of st.color_picker.
+ st.testing.v1.element_tree.ColorPicker(proto, root)
+
+pick(v)
+
+Set the value of the widget as a hex string. May omit the "#" prefix.
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the widget as a hex string.
+
+value
+
+The currently selected value as a hex string. (str)
+st.testing.v1.element_tree.DateInput
+A representation of st.date_input.
+ st.testing.v1.element_tree.DateInput(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the widget.
+
+value
+
+The value of the widget. (date or Tuple of date)
+st.testing.v1.element_tree.FileUploader
+A representation of st.file_uploader.
+Files are provided as tuples of (filename, content, mime_type).
+ st.testing.v1.element_tree.FileUploader(proto, root)
+
+clear()
+
+Clear all uploaded files.
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(files)
+
+Set the uploaded file(s) for testing.
+
+upload(filename, content, mime_type="application/octet-stream")
+
+Upload a single file for testing.
+
+accept_directory
+
+Whether directory uploads are accepted. (bool)
+
+accept_multiple_files
+
+Whether multiple files can be uploaded. (bool)
+
+allowed_type
+
+Allowed file types for upload. (list of str)
+
+value
+
+The current uploaded file(s).
+st.testing.v1.element_tree.Multiselect
+A representation of st.multiselect.
+ st.testing.v1.element_tree.Multiselect(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+select(v)
+
+Add a selection to the widget. Do nothing if the value is already selected.        If testing a multiselect widget with repeated options, use set_value        instead.
+
+set_value(v)
+
+Set the value of the multiselect widget. (list)
+
+unselect(v)
+
+Remove a selection from the widget. Do nothing if the value is not        already selected. If a value is selected multiple times, the first        instance is removed.
+
+format_func
+
+The widget's formatting function for displaying options. (callable)
+
+indices
+
+The indices of the currently selected values from the options. (list)
+
+value
+
+The currently selected values from the options. (list)
+
+values
+
+The currently selected values from the options. (list)
+st.testing.v1.element_tree.NumberInput
+A representation of st.number_input.
+ st.testing.v1.element_tree.NumberInput(proto, root)
+
+decrement()
+
+Decrement the st.number_input widget as if the user clicked "-".
+
+increment()
+
+Increment the st.number_input widget as if the user clicked "+".
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the st.number_input widget.
+
+value
+
+Get the current value of the st.number_input widget.
+st.testing.v1.element_tree.Radio
+A representation of st.radio.
+ st.testing.v1.element_tree.Radio(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the selection by value.
+
+format_func
+
+The widget's formatting function for displaying options. (callable)
+
+index
+
+The index of the current selection. (int)
+
+value
+
+The currently selected value from the options. (Any)
+st.testing.v1.element_tree.SelectSlider
+A representation of st.select_slider.
+ st.testing.v1.element_tree.SelectSlider(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_range(lower, upper)
+
+Set the ranged selection by values.
+
+set_value(v)
+
+Set the (single) selection by value.
+
+format_func
+
+The widget's formatting function for displaying options. (callable)
+
+value
+
+The currently selected value or range. (Any or Sequence of Any)
+st.testing.v1.element_tree.Selectbox
+A representation of st.selectbox.
+ st.testing.v1.element_tree.Selectbox(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+select(v)
+
+Set the selection by value.
+
+select_index(index)
+
+Set the selection by index.
+
+set_value(v)
+
+Set the selection by value.
+
+format_func
+
+The widget's formatting function for displaying options. (callable)
+
+index
+
+The index of the current selection. (int)
+
+value
+
+The currently selected value from the options. (Any)
+st.testing.v1.element_tree.Slider
+A representation of st.slider.
+ st.testing.v1.element_tree.Slider(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_range(lower, upper)
+
+Set the ranged value of the slider.
+
+set_value(v)
+
+Set the (single) value of the slider.
+
+value
+
+The currently selected value or range. (Any or Sequence of Any)
+st.testing.v1.element_tree.TextArea
+A representation of st.text_area.
+ st.testing.v1.element_tree.TextArea(proto, root)
+
+input(v)
+
+Set the value of the widget only if the value does not exceed the        maximum allowed characters.
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the widget.
+
+value
+
+The current value of the widget. (str)
+st.testing.v1.element_tree.TextInput
+A representation of st.text_input.
+ st.testing.v1.element_tree.TextInput(proto, root)
+
+input(v)
+
+Set the value of the widget only if the value does not exceed the        maximum allowed characters.
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the widget.
+
+value
+
+The current value of the widget. (str)
+st.testing.v1.element_tree.TimeInput
+A representation of st.time_input.
+ st.testing.v1.element_tree.TimeInput(proto, root)
+
+decrement()
+
+Select the previous available time.
+
+increment()
+
+Select the next available time.
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the widget.
+
+value
+
+The current value of the widget. (time)
+st.testing.v1.element_tree.Toggle
+A representation of st.toggle.
+ st.testing.v1.element_tree.Toggle(proto, root)
+
+run(*, timeout=None)
+
+Run the AppTest script which contains the element.
+
+set_value(v)
+
+Set the value of the widget.
+
+value
+
+The current value of the widget. (bool)
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

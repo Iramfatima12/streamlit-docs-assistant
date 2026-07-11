@@ -1,0 +1,10 @@
+Configure and customize your app
+Understand the types of options available to you through Streamlit configuration.
+Understand how to configure SSL and TLS for your Streamlit app.
+Understand how to host files alongside your app to make them accessible by URL. Use this if you want to point to files with raw HTML.
+Theming
+Understand how you can use theming configuration options to customize the appearance of your app.
+Understand the configuration options for customizing your app's color scheme.
+Understand the configuration options for customizing your app's font.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

@@ -1,0 +1,38 @@
+st.write
+Displays arguments in the app.
+This is the Swiss Army knife of Streamlit commands: it does different
+things depending on what you throw at it. Unlike other Streamlit
+commands, st.write() has some unique properties:
+You can pass in multiple arguments, all of which will be displayed.
+Its behavior depends on the input type(s).
+ st.write(*args, unsafe_allow_html=False)
+
+*args
+(any)
+
+One or many objects to display in the app.
+
+unsafe_allow_html
+(bool)
+
+Whether to render HTML within *args. This only applies to
+strings or objects falling back on _repr_html_(). If this is
+False (default), any HTML tags found in body will be
+escaped and therefore treated as raw text. If this is True, any
+HTML expressions within body will be rendered.
+Adding custom HTML to your app impacts safety, styling, and
+maintainability.
+Note
+If you only want to insert HTML or CSS without Markdown text,
+we recommend using st.html instead.
+Its basic use case is to draw Markdown-formatted text, whenever the
+input is a string:
+As mentioned earlier, st.write() also accepts other data formats, such as
+numbers, data frames, styled data frames, and assorted objects:
+Finally, you can pass in multiple arguments to do things like:
+Oh, one more thing: st.write accepts chart objects too! For example:
+Featured video
+Learn what the st.write and magic commands are and how to use them.
+st.write
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

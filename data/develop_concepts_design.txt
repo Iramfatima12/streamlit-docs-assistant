@@ -1,0 +1,10 @@
+App design concepts and considerations
+Arrange and organize elements with columns, tabs, expanders, flex layouts, and dynamic containers.
+Understand how Streamlit commands return objects you can use to update, replace, or clear elements in place.
+Understand how buttons work with explanations and examples to avoid common mistakes.
+Dataframes are a great way to display and edit data in a tabular format. Understand the UI and options available in Streamlit.
+Understand the impact of defining your own Python classes within Streamlit's rerun model.
+Understand how to use multithreading within Streamlit apps.
+Understand how to localize time to your users.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

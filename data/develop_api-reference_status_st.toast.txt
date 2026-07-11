@@ -1,0 +1,64 @@
+st.toast
+Display a short message, known as a notification "toast".
+The toast appears in the app's top-right corner and disappears after four seconds.
+Warning
+st.toast is not compatible with Streamlit's caching and
+cannot be called within a cached function.
+ st.toast(body, *, icon=None, duration="short")
+
+body
+(str)
+
+The string to display as GitHub-flavored Markdown. Syntax
+information can be found at: https://github.github.com/gfm.
+See the body parameter of st.markdown for additional,
+supported Markdown directives.
+
+icon
+(str, None)
+
+An optional emoji or icon to display next to the alert. If icon
+is None (default), no icon is displayed. If icon is a
+string, the following options are valid:
+A single-character emoji. For example, you can set icon="🚨"
+or icon="🔥". Emoji short codes are not supported.
+
+A single-character emoji. For example, you can set icon="🚨"
+or icon="🔥". Emoji short codes are not supported.
+An icon from the Material Symbols library (rounded style) in the
+format ":material/icon_name:" where "icon_name" is the name
+of the icon in snake case.
+For example, icon=":material/thumb_up:" will display the
+Thumb Up icon. Find additional icons in the Material Symbols
+font library.
+
+An icon from the Material Symbols library (rounded style) in the
+format ":material/icon_name:" where "icon_name" is the name
+of the icon in snake case.
+For example, icon=":material/thumb_up:" will display the
+Thumb Up icon. Find additional icons in the Material Symbols
+font library.
+"spinner": Displays a spinner as an icon.
+
+"spinner": Displays a spinner as an icon.
+
+duration
+("short", "long", "infinite", or int)
+
+The time to display the toast message. This can be one of the
+following:
+"short" (default): Displays for 4 seconds.
+"long": Displays for 10 seconds.
+"infinite": Shows the toast until the user dismisses it.
+An integer: Displays for the specified number of seconds.
+Example 1: Show a toast message
+Example 2: Show multiple toasts
+When multiple toasts are generated, they will stack. Hovering over a
+toast will stop it from disappearing. When hovering ends, the toast
+will disappear after time specified in duration.
+Example 3: Update a toast message
+Toast messages can also be updated. Assign st.toast(my_message) to
+a variable and use the .toast() method to update it. If a toast has
+already disappeared or been dismissed, the update will not be seen.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

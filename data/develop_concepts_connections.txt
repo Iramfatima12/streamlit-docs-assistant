@@ -1,0 +1,7 @@
+Working with connections, secrets, and user authentication
+Connect your app to remote data or a third-party API.
+Set up your development environement and design your app to handle secrets securely.
+Use an OpenID Connect provider to authenticate users and personalize your app.
+Check out a few reminders to follow best practices and avoid security mistakes.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

@@ -1,0 +1,9 @@
+$ streamlit config show
+$ streamlit config show
+Print all the available configuration options, including their descriptions, default values, and current values. For more information about configuration options, see config.toml.
+config.toml
+Syntax
+streamlit config show
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

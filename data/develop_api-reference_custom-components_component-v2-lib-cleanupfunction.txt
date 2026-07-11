@@ -1,0 +1,6 @@
+CleanupFunction
+The cleanup function returned by a Streamlit v2 component.
+This type represents the cleanup function that your component can return from its top-level export default function. If provided, Streamlit will call this function when your component is unmounted from the app, allowing you to perform any necessary cleanup tasks, such as removing event listeners or canceling network requests.
+ CleanupFunction = () => void
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

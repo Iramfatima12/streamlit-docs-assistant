@@ -1,0 +1,11 @@
+Custom Components
+Custom Components are powerful extensions for Streamlit that unlock capabilities beyond the built-in widgets. They let you integrate any web technology—from advanced data visualizations to specialized input controls to complete mini-applications—directly into your Streamlit apps.
+Getting started
+Learn what custom components are, when to use them, and understand the differences between v1 and v2 approaches.
+The next generation of custom components with enhanced capabilities, bidirectional communication, and simplified development.
+The original custom components framework. Learn how to use and build v1 components.
+Learn how to package and distribute your custom components to the community.
+Component gallery
+Explore the Community Component Gallery to discover components built by the Streamlit community.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

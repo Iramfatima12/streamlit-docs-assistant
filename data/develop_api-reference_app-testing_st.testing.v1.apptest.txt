@@ -1,0 +1,725 @@
+
+The AppTest class
+st.testing.v1.AppTest
+A simulated Streamlit app to check the correctness of displayed    elements and outputs.
+An instance of AppTest simulates a running Streamlit app. This class
+provides methods to set up, manipulate, and inspect the app contents via
+API instead of a browser UI. It can be used to write automated tests of an
+app in various scenarios. These can then be run using a tool like pytest.
+AppTest can be initialized by one of three class methods:
+st.testing.v1.AppTest.from_file (recommended)
+st.testing.v1.AppTest.from_string
+st.testing.v1.AppTest.from_function
+Once initialized, Session State and widget values can be updated and the
+script can be run. Unlike an actual live-running Streamlit app, you need to
+call AppTest.run() explicitly to re-run the app after changing a widget
+value. Switching pages also requires an explicit, follow-up call to
+AppTest.run().
+AppTest enables developers to build tests on their app as-is, in the
+familiar python test format, without major refactoring or abstracting out
+logic to be tested separately from the UI. Tests can run quickly with very
+low overhead. A typical pattern is to build a suite of tests for an app
+that ensure consistent functionality as the app evolves, and run the tests
+locally and/or in a CI environment like Github Actions.
+Note
+AppTest only supports testing a single page of an app per
+instance. For multipage apps using st.navigation, AppTest
+will render the default page. To test other pages, you can use
+AppTest.switch_page() within your test or modify query parameters
+before running.
+ st.testing.v1.AppTest(script_path, *, default_timeout, args=None, kwargs=None)
+
+get(element_type)
+
+Get elements or widgets of the specified type.
+
+run(*, timeout=None)
+
+Run the script from the current state.
+
+switch_page(page_path)
+
+Switch to another page of the app.
+
+secrets
+(dict[str, Any])
+
+Dictionary of secrets to be used the simulated app. Use dict-like
+syntax to set secret values for the simulated app.
+
+session_state
+(SafeSessionState)
+
+Session State for the simulated app. SafeSessionState object supports
+read and write operations as usual for Streamlit apps.
+
+query_params
+(dict[str, Any])
+
+Dictionary of query parameters to be used by the simluated app. Use
+dict-like syntax to set query_params values for the simulated app.
+
+button
+
+Sequence of all st.button and st.form_submit_button widgets.
+
+button_group
+
+Sequence of all st.pills and st.segmented_control widgets.
+
+caption
+
+Sequence of all st.caption elements.
+
+chat_input
+
+Sequence of all st.chat_input widgets.
+
+chat_message
+
+Sequence of all st.chat_message elements.
+
+checkbox
+
+Sequence of all st.checkbox widgets.
+
+code
+
+Sequence of all st.code elements.
+
+color_picker
+
+Sequence of all st.color_picker widgets.
+
+columns
+
+Sequence of all columns within st.columns elements.
+
+dataframe
+
+Sequence of all st.dataframe elements.
+
+date_input
+
+Sequence of all st.date_input widgets.
+
+datetime_input
+
+Sequence of all st.datetime_input widgets.
+
+divider
+
+Sequence of all st.divider elements.
+
+error
+
+Sequence of all st.error elements.
+
+exception
+
+Sequence of all st.exception elements.
+
+expander
+
+Sequence of all st.expander elements.
+
+feedback
+
+Sequence of all st.feedback widgets.
+
+file_uploader
+
+Sequence of all st.file_uploader widgets.
+
+header
+
+Sequence of all st.header elements.
+
+info
+
+Sequence of all st.info elements.
+
+json
+
+Sequence of all st.json elements.
+
+latex
+
+Sequence of all st.latex elements.
+
+main
+
+Sequence of elements within the main body of the app.
+
+markdown
+
+Sequence of all st.markdown elements.
+
+menu_button
+
+Sequence of all st.menu_button widgets.
+
+metric
+
+Sequence of all st.metric elements.
+
+multiselect
+
+Sequence of all st.multiselect widgets.
+
+number_input
+
+Sequence of all st.number_input widgets.
+
+pills
+
+Sequence of all st.pills widgets.
+
+radio
+
+Sequence of all st.radio widgets.
+
+segmented_control
+
+Sequence of all st.segmented_control widgets.
+
+select_slider
+
+Sequence of all st.select_slider widgets.
+
+selectbox
+
+Sequence of all st.selectbox widgets.
+
+sidebar
+
+Sequence of all elements within st.sidebar.
+
+slider
+
+Sequence of all st.slider widgets.
+
+status
+
+Sequence of all st.status elements.
+
+subheader
+
+Sequence of all st.subheader elements.
+
+success
+
+Sequence of all st.success elements.
+
+table
+
+Sequence of all st.table elements.
+
+tabs
+
+Sequence of all tabs within st.tabs elements.
+
+text
+
+Sequence of all st.text elements.
+
+text_area
+
+Sequence of all st.text_area widgets.
+
+text_input
+
+Sequence of all st.text_input widgets.
+
+time_input
+
+Sequence of all st.time_input widgets.
+
+title
+
+Sequence of all st.title elements.
+
+toast
+
+Sequence of all st.toast elements.
+
+toggle
+
+Sequence of all st.toggle widgets.
+
+warning
+
+Sequence of all st.warning elements.
+Initialize a simulated app using AppTest
+AppTest.from_file
+Create an instance of AppTest to simulate an app page defined        within a file.
+This option is most convenient for CI workflows and testing of
+published apps. The script must be executable on its own and so must
+contain all necessary imports.
+ AppTest.from_file(cls, script_path, *, default_timeout=3)
+
+script_path
+(str | Path)
+
+Path to a script file. The path should be absolute or relative to
+the file calling .from_file.
+
+default_timeout
+(float)
+
+Default time in seconds before a script run is timed out. Can be
+overridden for individual .run() calls.
+(AppTest)
+A simulated Streamlit app for testing. The simulated app can be
+executed via .run().
+AppTest.from_string
+Create an instance of AppTest to simulate an app page defined        within a string.
+This is useful for testing short scripts that fit comfortably as an
+inline string in the test itself, without having to create a separate
+file for it. The script must be executable on its own and so must
+contain all necessary imports.
+ AppTest.from_string(cls, script, *, default_timeout=3)
+
+script
+(str)
+
+The string contents of the script to be run.
+
+default_timeout
+(float)
+
+Default time in seconds before a script run is timed out. Can be
+overridden for individual .run() calls.
+(AppTest)
+A simulated Streamlit app for testing. The simulated app can be
+executed via .run().
+AppTest.from_function
+Create an instance of AppTest to simulate an app page defined        within a function.
+This is similar to AppTest.from_string(), but more convenient to
+write with IDE assistance. The script must be executable on its own and
+so must contain all necessary imports.
+ AppTest.from_function(cls, script, *, default_timeout=3, args=None, kwargs=None)
+
+script
+(Callable)
+
+A function whose body will be used as a script. Must be runnable
+in isolation, so it must include any necessary imports.
+
+default_timeout
+(float)
+
+Default time in seconds before a script run is timed out. Can be
+overridden for individual .run() calls.
+
+args
+(tuple)
+
+An optional tuple of args to pass to the script function.
+
+kwargs
+(dict)
+
+An optional dict of kwargs to pass to the script function.
+(AppTest)
+A simulated Streamlit app for testing. The simulated app can be
+executed via .run().
+Run an AppTest script
+AppTest.run
+Run the script from the current state.
+This is equivalent to manually rerunning the app or the rerun that
+occurs upon user interaction. AppTest.run() must be manually called
+after updating a widget value or switching pages as script reruns do
+not occur automatically as they do for live-running Streamlit apps.
+ AppTest.run(*, timeout=None)
+
+timeout
+(float or None)
+
+The maximum number of seconds to run the script. If timeout is
+None (default), Streamlit uses the default timeout set for the
+instance of AppTest.
+(AppTest)
+self
+AppTest.switch_page
+Switch to another page of the app.
+This method does not automatically rerun the app. Use a follow-up call
+to AppTest.run() to obtain the elements on the selected page.
+ AppTest.switch_page(page_path)
+
+page_path
+(str)
+
+Path of the page to switch to. The path must be relative to the
+main script's location (e.g. "pages/my_page.py").
+(AppTest)
+self
+Get AppTest script elements
+The main value of AppTest is providing an API to programmatically inspect and interact with the elements and widgets produced by a running Streamlit app. Using the AppTest.<element type> properties or AppTest.get() method returns a collection of all the elements or widgets of the specified type that would have been displayed by running the app.
+AppTest
+AppTest.<element type>
+AppTest.get()
+Note that you can also retrieve elements within a specific container in the same way - first retrieve the container, then retrieve the elements just in that container.
+AppTest.get
+Get elements or widgets of the specified type.
+This method returns the collection of all elements or widgets of
+the specified type on the current page. Retrieve a specific element by
+using its index (order on page) or key lookup.
+ AppTest.get(element_type)
+
+element_type
+(str)
+
+An element attribute of AppTest. For example, "button",
+"caption", or "chat_input".
+(Sequence of Elements)
+Sequence of elements of the given type. Individual elements can
+be accessed from a Sequence by index (order on the page). When
+getting and element_type that is a widget, individual widgets
+can be accessed by key. For example, at.get("text")[0] for the
+first st.text element or at.get("slider")(key="my_key") for
+the st.slider widget with a given key.
+AppTest.button
+Sequence of all st.button and st.form_submit_button widgets.
+ AppTest.button
+(WidgetList of Button)
+Sequence of all st.button and st.form_submit_button
+widgets. Individual widgets can be accessed from a WidgetList by
+index (order on the page) or key. For example, at.button[0] for
+the first widget or at.button(key="my_key") for a widget with a
+given key.
+AppTest.caption
+Sequence of all st.caption elements.
+ AppTest.caption
+(ElementList of Caption)
+Sequence of all st.caption elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.caption[0] for the first element. Caption is an
+extension of the Element class.
+AppTest.chat_input
+Sequence of all st.chat_input widgets.
+ AppTest.chat_input
+(WidgetList of ChatInput)
+Sequence of all st.chat_input widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.chat_input[0] for the first widget or
+at.chat_input(key="my_key") for a widget with a given key.
+AppTest.chat_message
+Sequence of all st.chat_message elements.
+ AppTest.chat_message
+(Sequence of ChatMessage)
+Sequence of all st.chat_message elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.chat_message[0] for the first element.  ChatMessage
+is an extension of the Block class.
+AppTest.checkbox
+Sequence of all st.checkbox widgets.
+ AppTest.checkbox
+(WidgetList of Checkbox)
+Sequence of all st.checkbox widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.checkbox[0] for the first widget or
+at.checkbox(key="my_key") for a widget with a given key.
+AppTest.code
+Sequence of all st.code elements.
+ AppTest.code
+(ElementList of Code)
+Sequence of all st.code elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.code[0] for the first element. Code is an
+extension of the Element class.
+AppTest.color_picker
+Sequence of all st.color_picker widgets.
+ AppTest.color_picker
+(WidgetList of ColorPicker)
+Sequence of all st.color_picker widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.color_picker[0] for the first widget or
+at.color_picker(key="my_key") for a widget with a given key.
+AppTest.columns
+Sequence of all columns within st.columns elements.
+Each column within a single st.columns will be returned as a
+separate Column in the Sequence.
+ AppTest.columns
+(Sequence of Column)
+Sequence of all columns within st.columns elements. Individual
+columns can be accessed from an ElementList by index (order on the
+page). For example, at.columns[0] for the first column. Column
+is an extension of the Block class.
+AppTest.dataframe
+Sequence of all st.dataframe elements.
+ AppTest.dataframe
+(ElementList of Dataframe)
+Sequence of all st.dataframe elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.dataframe[0] for the first element. Dataframe is an
+extension of the Element class.
+AppTest.date_input
+Sequence of all st.date_input widgets.
+ AppTest.date_input
+(WidgetList of DateInput)
+Sequence of all st.date_input widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.date_input[0] for the first widget or
+at.date_input(key="my_key") for a widget with a given key.
+AppTest.divider
+Sequence of all st.divider elements.
+ AppTest.divider
+(ElementList of Divider)
+Sequence of all st.divider elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.divider[0] for the first element. Divider is an
+extension of the Element class.
+AppTest.error
+Sequence of all st.error elements.
+ AppTest.error
+(ElementList of Error)
+Sequence of all st.error elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.error[0] for the first element. Error is an
+extension of the Element class.
+AppTest.exception
+Sequence of all st.exception elements.
+ AppTest.exception
+(ElementList of Exception)
+Sequence of all st.exception elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.exception[0] for the first element. Exception is an
+extension of the Element class.
+AppTest.expander
+Sequence of all st.expander elements.
+ AppTest.expander
+(Sequence of Expandable)
+Sequence of all st.expander elements. Individual elements can be
+accessed from a Sequence by index (order on the page). For
+example, at.expander[0] for the first element. Expandable is an
+extension of the Block class.
+AppTest.file_uploader
+Sequence of all st.file_uploader widgets.
+ AppTest.file_uploader
+(WidgetList of FileUploader)
+Sequence of all st.file_uploader widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.file_uploader[0] for the first widget or
+at.file_uploader(key="my_key") for a widget with a given key.
+AppTest.header
+Sequence of all st.header elements.
+ AppTest.header
+(ElementList of Header)
+Sequence of all st.header elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.header[0] for the first element. Header is an
+extension of the Element class.
+AppTest.info
+Sequence of all st.info elements.
+ AppTest.info
+(ElementList of Info)
+Sequence of all st.info elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.info[0] for the first element. Info is an
+extension of the Element class.
+AppTest.json
+Sequence of all st.json elements.
+ AppTest.json
+(ElementList of Json)
+Sequence of all st.json elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.json[0] for the first element. Json is an
+extension of the Element class.
+AppTest.latex
+Sequence of all st.latex elements.
+ AppTest.latex
+(ElementList of Latex)
+Sequence of all st.latex elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.latex[0] for the first element. Latex is an
+extension of the Element class.
+AppTest.main
+Sequence of elements within the main body of the app.
+ AppTest.main
+(Block)
+A container of elements. Block can be queried for elements in the
+same manner as AppTest. For example, Block.checkbox will
+return all st.checkbox within the associated container.
+AppTest.markdown
+Sequence of all st.markdown elements.
+ AppTest.markdown
+(ElementList of Markdown)
+Sequence of all st.markdown elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.markdown[0] for the first element. Markdown is an
+extension of the Element class.
+AppTest.metric
+Sequence of all st.metric elements.
+ AppTest.metric
+(ElementList of Metric)
+Sequence of all st.metric elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.metric[0] for the first element. Metric is an
+extension of the Element class.
+AppTest.multiselect
+Sequence of all st.multiselect widgets.
+ AppTest.multiselect
+(WidgetList of Multiselect)
+Sequence of all st.multiselect widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.multiselect[0] for the first widget or
+at.multiselect(key="my_key") for a widget with a given key.
+AppTest.number_input
+Sequence of all st.number_input widgets.
+ AppTest.number_input
+(WidgetList of NumberInput)
+Sequence of all st.number_input widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.number_input[0] for the first widget or
+at.number_input(key="my_key") for a widget with a given key.
+AppTest.radio
+Sequence of all st.radio widgets.
+ AppTest.radio
+(WidgetList of Radio)
+Sequence of all st.radio widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.radio[0] for the first widget or
+at.radio(key="my_key") for a widget with a given key.
+AppTest.select_slider
+Sequence of all st.select_slider widgets.
+ AppTest.select_slider
+(WidgetList of SelectSlider)
+Sequence of all st.select_slider widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.select_slider[0] for the first widget or
+at.select_slider(key="my_key") for a widget with a given key.
+AppTest.selectbox
+Sequence of all st.selectbox widgets.
+ AppTest.selectbox
+(WidgetList of Selectbox)
+Sequence of all st.selectbox widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.selectbox[0] for the first widget or
+at.selectbox(key="my_key") for a widget with a given key.
+AppTest.sidebar
+Sequence of all elements within st.sidebar.
+ AppTest.sidebar
+(Block)
+A container of elements. Block can be queried for elements in the
+same manner as AppTest. For example, Block.checkbox will
+return all st.checkbox within the associated container.
+AppTest.slider
+Sequence of all st.slider widgets.
+ AppTest.slider
+(WidgetList of Slider)
+Sequence of all st.slider widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.slider[0] for the first widget or
+at.slider(key="my_key") for a widget with a given key.
+AppTest.subheader
+Sequence of all st.subheader elements.
+ AppTest.subheader
+(ElementList of Subheader)
+Sequence of all st.subheader elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.subheader[0] for the first element. Subheader is an
+extension of the Element class.
+AppTest.success
+Sequence of all st.success elements.
+ AppTest.success
+(ElementList of Success)
+Sequence of all st.success elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.success[0] for the first element. Success is an
+extension of the Element class.
+AppTest.status
+Sequence of all st.status elements.
+ AppTest.status
+(Sequence of Status)
+Sequence of all st.status elements. Individual elements can be
+accessed from a Sequence by index (order on the page). For
+example, at.status[0] for the first element. Status is an
+extension of the Block class.
+AppTest.table
+Sequence of all st.table elements.
+ AppTest.table
+(ElementList of Table)
+Sequence of all st.table elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.table[0] for the first element. Table is an
+extension of the Element class.
+AppTest.tabs
+Sequence of all tabs within st.tabs elements.
+Each tab within a single st.tabs will be returned as a separate Tab
+in the Sequence. Additionally, the tab labels are forwarded to each
+Tab element as a property. For example, st.tabs("A","B") will
+yield two Tab objects, with Tab.label returning "A" and "B",
+respectively.
+ AppTest.tabs
+(Sequence of Tab)
+Sequence of all tabs within st.tabs elements. Individual
+tabs can be accessed from an ElementList by index (order on the
+page). For example, at.tabs[0] for the first tab. Tab is an
+extension of the Block class.
+AppTest.text
+Sequence of all st.text elements.
+ AppTest.text
+(ElementList of Text)
+Sequence of all st.text elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.text[0] for the first element. Text is an
+extension of the Element class.
+AppTest.text_area
+Sequence of all st.text_area widgets.
+ AppTest.text_area
+(WidgetList of TextArea)
+Sequence of all st.text_area widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.text_area[0] for the first widget or
+at.text_area(key="my_key") for a widget with a given key.
+AppTest.text_input
+Sequence of all st.text_input widgets.
+ AppTest.text_input
+(WidgetList of TextInput)
+Sequence of all st.text_input widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.text_input[0] for the first widget or
+at.text_input(key="my_key") for a widget with a given key.
+AppTest.time_input
+Sequence of all st.time_input widgets.
+ AppTest.time_input
+(WidgetList of TimeInput)
+Sequence of all st.time_input widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.time_input[0] for the first widget or
+at.time_input(key="my_key") for a widget with a given key.
+AppTest.title
+Sequence of all st.title elements.
+ AppTest.title
+(ElementList of Title)
+Sequence of all st.title elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.title[0] for the first element. Title is an
+extension of the Element class.
+AppTest.toast
+Sequence of all st.toast elements.
+ AppTest.toast
+(ElementList of Toast)
+Sequence of all st.toast elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.toast[0] for the first element. Toast is an
+extension of the Element class.
+AppTest.toggle
+Sequence of all st.toggle widgets.
+ AppTest.toggle
+(WidgetList of Toggle)
+Sequence of all st.toggle widgets. Individual widgets can
+be accessed from a WidgetList by index (order on the page) or key.
+For example, at.toggle[0] for the first widget or
+at.toggle(key="my_key") for a widget with a given key.
+AppTest.warning
+Sequence of all st.warning elements.
+ AppTest.warning
+(ElementList of Warning)
+Sequence of all st.warning elements. Individual elements can be
+accessed from an ElementList by index (order on the page). For
+example, at.warning[0] for the first element. Warning is an
+extension of the Element class.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

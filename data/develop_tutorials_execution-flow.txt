@@ -1,0 +1,8 @@
+Use core features to work with Streamlit's execution model
+Fragments
+Call st.rerun from inside a fragment to trigger a full-script rerun when a condition is met.
+st.rerun
+Use a fragment to write to multiple containers across your app.
+Use a fragment to live-stream data. Use a button to start and stop the live-streaming.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

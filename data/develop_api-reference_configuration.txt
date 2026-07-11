@@ -1,0 +1,21 @@
+Configuration
+Configures the default settings for your app.
+your-project/
+├── .streamlit/
+│   └── config.toml
+└── your_app.py
+
+Retrieve a single configuration option.
+st.get_option("theme.primaryColor")
+
+Set a single configuration option. (This is very limited.)
+st.set_option("deprecation.showPyplotGlobalUse", False)
+
+Configures the default settings of the page.
+st.set_page_config(
+  page_title="My app",
+  page_icon=":shark:",
+)
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

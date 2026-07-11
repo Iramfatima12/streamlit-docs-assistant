@@ -1,0 +1,12 @@
+st.get_option
+Return the current value of a given Streamlit configuration option.
+Run streamlit config show in a terminal to see all available options.
+ st.get_option(key)
+
+key
+(str)
+
+The config option key of the form "section.optionName". To see all
+available options, run streamlit config show in a terminal.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

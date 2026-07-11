@@ -1,0 +1,71 @@
+st.column_config.LineChartColumn
+Configure a line chart column in st.dataframe or st.data_editor.
+Cells need to contain a list of numbers. Chart columns are not editable
+at the moment. This command needs to be used in the column_config parameter
+of st.dataframe or st.data_editor.
+ st.column_config.LineChartColumn(label=None, *, width=None, help=None, pinned=None, y_min=None, y_max=None, color=None)
+
+label
+(str or None)
+
+The label shown at the top of the column. If this is None
+(default), the column name is used.
+
+width
+("small", "medium", "large", int, or None)
+
+The display width of the column. If this is None (default), the
+column will be sized to fit the cell contents. Otherwise, this can be
+one of the following:
+"small": 75px wide
+"medium": 200px wide
+"large": 400px wide
+An integer specifying the width in pixels
+If the total width of all columns is less than the width of the
+dataframe, the remaining space will be distributed evenly among all
+columns.
+
+help
+(str or None)
+
+A tooltip that gets displayed when hovering over the column label. If
+this is None (default), no tooltip is displayed.
+The tooltip can optionally contain GitHub-flavored Markdown, including
+the Markdown directives described in the body parameter of
+st.markdown.
+
+pinned
+(bool or None)
+
+Whether the column is pinned. A pinned column will stay visible on the
+left side no matter where the user scrolls. If this is None
+(default), Streamlit will decide: index columns are pinned, and data
+columns are not pinned.
+
+y_min
+(int, float, or None)
+
+The minimum value on the y-axis for all cells in the column. If this is
+None (default), every cell will use the minimum of its data.
+
+y_max
+(int, float, or None)
+
+The maximum value on the y-axis for all cells in the column. If this is
+None (default), every cell will use the maximum of its data.
+
+color
+("auto", "auto-inverse", str, or None)
+
+The color to use for the chart. This can be one of the following:
+None (default): The primary color is used.
+"auto": If the data is increasing, the chart is green; if the
+data is decreasing, the chart is red.
+"auto-inverse": If the data is increasing, the chart is red; if
+the data is decreasing, the chart is green.
+A single color value that is applied to all charts in the column.
+In addition to the basic color palette (red, orange, yellow, green,
+blue, violet, gray/grey, and primary), this supports hex codes like
+"#483d8b".
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

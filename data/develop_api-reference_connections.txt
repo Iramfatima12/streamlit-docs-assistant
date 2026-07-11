@@ -1,0 +1,36 @@
+Connections and databases
+Setup your connection
+Connect to a data source or API
+conn = st.connection('pets_db', type='sql')
+pet_owners = conn.query('select * from pet_owners')
+st.dataframe(pet_owners)
+
+Built-in connections
+A connection to Snowflake.
+conn = st.connection('snowflake')
+
+A connection to a SQL database using SQLAlchemy.
+conn = st.connection('sql')
+
+Third-party connections
+Build your own connection with BaseConnection.
+BaseConnection
+class MyConnection(BaseConnection[myconn.MyConnection]):
+    def _connect(self, **kwargs) -> MyConnection:
+        return myconn.connect(**self._secrets, **kwargs)
+    def query(self, query):
+        return self._instance.query(query)
+
+Secrets
+Access secrets from a local TOML file.
+key = st.secrets["OpenAI_key"]
+
+Save your secrets in a per-project or per-profile TOML file.
+OpenAI_key = "<YOUR_SECRET_KEY>"
+
+Deprecated classes
+A connection to Snowflake.
+conn = st.connection("snowpark")
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

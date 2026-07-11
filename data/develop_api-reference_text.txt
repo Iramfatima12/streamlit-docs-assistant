@@ -1,0 +1,108 @@
+Text elements
+Streamlit apps usually start with a call to st.title to set the
+app's title. After that, there are 2 heading levels you can use:
+st.header and st.subheader.
+st.title
+st.header
+st.subheader
+Pure text is entered with st.text, and Markdown with
+st.markdown.
+st.text
+st.markdown
+We also offer a "swiss-army knife" command called st.write, which accepts
+multiple arguments, and multiple data types. And as described above, you can
+also use magic commands in place of st.write.
+st.write
+st.write
+Headings and body text
+Display string formatted as Markdown.
+st.markdown("Hello **world**!")
+
+Display text in title formatting.
+st.title("The app title")
+
+Display text in header formatting.
+st.header("This is a header")
+
+Display text in subheader formatting.
+st.subheader("This is a subheader")
+
+Formatted text
+Display a small, colored badge.
+st.badge("New")
+
+Display text in small font.
+st.caption("This is written small caption text")
+
+Display a code block with optional syntax highlighting.
+st.code("a = 1234")
+
+Display some code on the app, then execute it. Useful for tutorials.
+with st.echo():
+  st.write('This code will be printed')
+
+Write fixed-width and preformatted text.
+st.text("Hello world")
+
+Display mathematical expressions formatted as LaTeX.
+st.latex("\int a x^2 \,dx")
+
+Display a horizontal rule.
+st.divider()
+
+Utilities
+Display object’s doc string, nicely formatted.
+st.help(st.write)
+st.help(pd.DataFrame)
+
+Renders HTML strings to your app.
+st.html("<p>Foo bar.</p>")
+
+Display content in an iframe
+st.iframe("https://docs.streamlit.io")
+st.iframe("<p>Streamlit is cool.</p>")
+st.iframe("my_content.html")
+
+Third-party components
+These are featured components created by our lovely community. For more examples and inspiration, check out our Components Gallery and Streamlit Extras!
+Add tags to your Streamlit apps. Created by @gagan3012.
+st_tags(label='# Enter Keywords:', text='Press enter to add more', value=['Zero', 'One', 'Two'], suggestions=['five', 'six', 'seven', 'eight', 'nine', 'three', 'eleven', 'ten', 'four'], maxtags = 4, key='1')
+
+Apply text mining on a dataframe. Created by @JohnSnowLabs.
+nlu.load('sentiment').predict('I love NLU! <3')
+
+A library with useful Streamlit extras. Created by @arnaudmiribel.
+mention(label="An awesome Streamlit App", icon="streamlit",  url="https://extras.streamlit.app",)
+
+Display annotated text in Streamlit apps. Created by @tvst.
+annotated_text("This ", ("is", "verb"), " some ", ("annotated", "adj"), ("text", "noun"), " for those of ", ("you", "pronoun"), " who ", ("like", "verb"), " this sort of ", ("thing", "noun"), ".")
+
+Provides a sketching canvas using Fabric.js. Created by @andfanilo.
+st_canvas(fill_color="rgba(255, 165, 0, 0.3)", stroke_width=stroke_width, stroke_color=stroke_color, background_color=bg_color, background_image=Image.open(bg_image) if bg_image else None, update_streamlit=realtime_update, height=150, drawing_mode=drawing_mode, point_display_radius=point_display_radius if drawing_mode == 'point' else 0, key="canvas",)
+
+Add tags to your Streamlit apps. Created by @gagan3012.
+st_tags(label='# Enter Keywords:', text='Press enter to add more', value=['Zero', 'One', 'Two'], suggestions=['five', 'six', 'seven', 'eight', 'nine', 'three', 'eleven', 'ten', 'four'], maxtags = 4, key='1')
+
+Apply text mining on a dataframe. Created by @JohnSnowLabs.
+nlu.load('sentiment').predict('I love NLU! <3')
+
+A library with useful Streamlit extras. Created by @arnaudmiribel.
+mention(label="An awesome Streamlit App", icon="streamlit",  url="https://extras.streamlit.app",)
+
+Display annotated text in Streamlit apps. Created by @tvst.
+annotated_text("This ", ("is", "verb"), " some ", ("annotated", "adj"), ("text", "noun"), " for those of ", ("you", "pronoun"), " who ", ("like", "verb"), " this sort of ", ("thing", "noun"), ".")
+
+Provides a sketching canvas using Fabric.js. Created by @andfanilo.
+st_canvas(fill_color="rgba(255, 165, 0, 0.3)", stroke_width=stroke_width, stroke_color=stroke_color, background_color=bg_color, background_image=Image.open(bg_image) if bg_image else None, update_streamlit=realtime_update, height=150, drawing_mode=drawing_mode, point_display_radius=point_display_radius if drawing_mode == 'point' else 0, key="canvas",)
+
+Add tags to your Streamlit apps. Created by @gagan3012.
+st_tags(label='# Enter Keywords:', text='Press enter to add more', value=['Zero', 'One', 'Two'], suggestions=['five', 'six', 'seven', 'eight', 'nine', 'three', 'eleven', 'ten', 'four'], maxtags = 4, key='1')
+
+Apply text mining on a dataframe. Created by @JohnSnowLabs.
+nlu.load('sentiment').predict('I love NLU! <3')
+
+A library with useful Streamlit extras. Created by @arnaudmiribel.
+mention(label="An awesome Streamlit App", icon="streamlit",  url="https://extras.streamlit.app",)
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

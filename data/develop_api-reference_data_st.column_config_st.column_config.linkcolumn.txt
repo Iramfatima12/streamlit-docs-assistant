@@ -1,0 +1,107 @@
+st.column_config.LinkColumn
+Configure a link column in st.dataframe or st.data_editor.
+The cell values need to be string and will be shown as clickable links.
+This command needs to be used in the column_config parameter of st.dataframe
+or st.data_editor. When used with st.data_editor, editing will be enabled
+with a text input widget.
+ st.column_config.LinkColumn(label=None, *, width=None, help=None, disabled=None, required=None, pinned=None, alignment=None, default=None, max_chars=None, validate=None, display_text=None)
+
+label
+(str or None)
+
+The label shown at the top of the column. If this is None
+(default), the column name is used.
+
+width
+("small", "medium", "large", int, or None)
+
+The display width of the column. If this is None (default), the
+column will be sized to fit the cell contents. Otherwise, this can be
+one of the following:
+"small": 75px wide
+"medium": 200px wide
+"large": 400px wide
+An integer specifying the width in pixels
+If the total width of all columns is less than the width of the
+dataframe, the remaining space will be distributed evenly among all
+columns.
+
+help
+(str or None)
+
+A tooltip that gets displayed when hovering over the column label. If
+this is None (default), no tooltip is displayed.
+The tooltip can optionally contain GitHub-flavored Markdown, including
+the Markdown directives described in the body parameter of
+st.markdown.
+
+disabled
+(bool or None)
+
+Whether editing should be disabled for this column. If this is None
+(default), Streamlit will enable editing wherever possible.
+If a column has mixed types, it may become uneditable regardless of
+disabled.
+
+required
+(bool or None)
+
+Whether edited cells in the column need to have a value. If this is
+False (default), the user can submit empty values for this column.
+If this is True, an edited cell in this column can only be
+submitted if its value is not None, and a new row will only be
+submitted after the user fills in this column.
+
+pinned
+(bool or None)
+
+Whether the column is pinned. A pinned column will stay visible on the
+left side no matter where the user scrolls. If this is None
+(default), Streamlit will decide: index columns are pinned, and data
+columns are not pinned.
+
+alignment
+("left", "center", "right", or None)
+
+The horizontal alignment of cell content. If this is None
+(default), links without display_text are left-aligned, while links
+with display_text (including icon-only links) are center-aligned.
+
+default
+(str or None)
+
+Specifies the default value in this column when a new row is added by
+the user. This defaults to None.
+
+max_chars
+(int or None)
+
+The maximum number of characters that can be entered. If this is
+None (default), there will be no maximum.
+
+validate
+(str or None)
+
+A JS-flavored regular expression (e.g. "^https://.+$") that edited
+values are validated against. If the user input is invalid, it will not
+be submitted.
+
+display_text
+(str or None)
+
+The text that is displayed in the cell. This can be one of the
+following:
+None (default) to display the URL itself.
+A string that is displayed in every cell, e.g. "Open link".
+A Material icon that is displayed in every cell, e.g. ":material/open_in_new:".
+A JS-flavored regular expression (detected by usage of parentheses)
+to extract a part of the URL via a capture group. For example, use
+"https://(.*?)\.example\.com" to extract the display text
+"foo" from the URL "https://foo.example.com".
+For more complex cases, you may use Pandas Styler's format
+function on the underlying dataframe. Note that this makes the app slow,
+doesn't work with editable columns, and might be removed in the future.
+Text formatting from column_config always takes precedence over
+text formatting from pandas.Styler.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

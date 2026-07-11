@@ -1,0 +1,118 @@
+st.map
+Display a map with a scatterplot overlaid onto it.
+This is a wrapper around st.pydeck_chart to quickly create
+scatterplot charts on top of a map, with auto-centering and auto-zoom.
+When using this command, a service called Carto provides the map tiles to render
+map content. If you're using advanced PyDeck features you may need to obtain
+an API key from Carto first. You can do that as
+pydeck.Deck(api_keys={"carto": YOUR_KEY}) or by setting the CARTO_API_KEY
+environment variable. See PyDeck's documentation for more information.
+Another common provider for map tiles is Mapbox. If you prefer to use that,
+you'll need to create an account at https://mapbox.com and specify your Mapbox
+key when creating the pydeck.Deck object. You can do that as
+pydeck.Deck(api_keys={"mapbox": YOUR_KEY}) or by setting the MAPBOX_API_KEY
+environment variable.
+Carto and Mapbox are third-party products and Streamlit accepts no responsibility
+or liability of any kind for Carto or Mapbox, or for any content or information
+made available by Carto or Mapbox. The use of Carto or Mapbox is governed by
+their respective Terms of Use.
+ st.map(data=None, *, latitude=None, longitude=None, color=None, size=None, zoom=None, width="stretch", height=500, use_container_width=None)
+
+data
+(Anything supported by st.dataframe)
+
+The data to be plotted.
+
+latitude
+(str or None)
+
+The name of the column containing the latitude coordinates of
+the datapoints in the chart.
+If None, the latitude data will come from any column named 'lat',
+'latitude', 'LAT', or 'LATITUDE'.
+
+longitude
+(str or None)
+
+The name of the column containing the longitude coordinates of
+the datapoints in the chart.
+If None, the longitude data will come from any column named 'lon',
+'longitude', 'LON', or 'LONGITUDE'.
+
+color
+(str or tuple or None)
+
+The color of the circles representing each datapoint.
+Can be:
+None, to use the default color.
+A hex string like "#ffaa00" or "#ffaa0088".
+An RGB or RGBA tuple with the red, green, blue, and alpha
+components specified as ints from 0 to 255 or floats from 0.0 to
+1.0.
+The name of the column to use for the color. Cells in this column
+should contain colors represented as a hex string or color tuple,
+as described above.
+
+size
+(str or float or None)
+
+The size of the circles representing each point, in meters.
+This can be:
+None, to use the default size.
+A number like 100, to specify a single size to use for all
+datapoints.
+The name of the column to use for the size. This allows each
+datapoint to be represented by a circle of a different size.
+
+zoom
+(int)
+
+Zoom level as specified in
+https://wiki.openstreetmap.org/wiki/Zoom_levels.
+
+width
+("stretch" or int)
+
+The width of the chart element. This can be one of the following:
+"stretch" (default): The width of the element matches the
+width of the parent container.
+An integer specifying the width in pixels: The element has a
+fixed width. If the specified width is greater than the width of
+the parent container, the width of the element matches the width
+of the parent container.
+
+height
+("stretch" or int)
+
+The height of the chart element. This can be one of the following:
+An integer specifying the height in pixels: The element has a
+fixed height. If the content is larger than the specified
+height, scrolling is enabled. This is 500 by default.
+"stretch": The height of the element matches the height of
+its content or the height of the parent container, whichever is
+larger. If the element is not in a parent container, the height
+of the element matches the height of its content.
+
+use_container_width
+(bool or None)
+
+use_container_width is deprecated and will be removed in a
+future release. For use_container_width=True, use
+width="stretch".
+Whether to override the map's native width with the width of
+the parent container. This can be one of the following:
+None (default): Streamlit will use the map's default behavior.
+True: Streamlit sets the width of the map to match the
+width of the parent container.
+False: Streamlit sets the width of the map to fit its
+contents according to the plotting library, up to the width of
+the parent container.
+You can also customize the size and color of the datapoints:
+And finally, you can choose different columns to use for the latitude
+and longitude components, as well as set size and color of each
+datapoint dynamically based on other columns:
+DeltaGenerator.add_rows
+This method does not exist in version 1.58.0 of Streamlit.
+1.58.0
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

@@ -1,0 +1,189 @@
+This page only contains information on the st.cache_data API. For a deeper dive into caching and how to use it, check out Caching.
+st.cache_data
+st.cache_data
+Decorator to cache functions that return data (e.g. dataframe transforms, database queries, ML inference).
+Cached objects can be global or session-scoped. Global cached data is
+available across all users, sessions, and reruns. Session-scoped cached
+data is only available in the current session and removed when the
+session disconnects.
+Cached objects are stored in "pickled" form, which means that the return
+value of a cached function must be pickleable. Each caller of the cached
+function gets its own copy of the cached data.
+You can clear a function's cache with func.clear() or clear the entire
+cache with st.cache_data.clear().
+A function's arguments must be hashable to cache it. Streamlit makes a
+best effort to hash a variety of objects, but the fallback hashing method
+requires that the argument be pickleable, also. If you have an unhashable
+argument (like a database connection) or an argument you want to exclude
+from caching, use an underscore prefix in the argument name. In this case,
+Streamlit will return a cached value when all other arguments match a
+previous function call. Alternatively, you can declare custom hashing
+functions with hash_funcs.
+Objects cached by st.cache_data are returned as copies. To cache a
+shared resource or something you want to mutate in place, use
+st.cache_resource instead. To learn more about caching, see
+Caching overview.
+Note
+Caching async functions is not supported. To upvote this feature,
+see GitHub issue #8308.
+ st.cache_data(func=None, *, ttl, max_entries, show_spinner, show_time=False, persist, hash_funcs=None, scope="global")
+
+func
+(callable)
+
+The function to cache. Streamlit hashes the function's source code.
+
+ttl
+(float, timedelta, str, or None)
+
+The maximum time to keep an entry in the cache. Can be one of:
+None if cache entries should never expire (default).
+A number specifying the time in seconds.
+A string specifying the time in a format supported by Pandas's
+Timedelta constructor,
+e.g. "1D", "1.5 days", or "1h23s".
+A timedelta object from Python's built-in datetime library,
+e.g. timedelta(days=1).
+Note that ttl will be ignored if persist="disk" or persist=True.
+
+max_entries
+(int or None)
+
+The maximum number of entries to keep in the cache, or None
+for an unbounded cache. When a new entry is added to a full cache,
+the oldest cached entry will be removed. Defaults to None.
+
+show_spinner
+(bool or str)
+
+Enable the spinner. Default is True to show a spinner when there is
+a "cache miss" and the cached data is being created. If string,
+value of show_spinner param will be used for spinner text.
+
+show_time
+(bool)
+
+Whether to show the elapsed time next to the spinner text. If this is
+False (default), no time is displayed. If this is True,
+elapsed time is displayed with a precision of 0.1 seconds. The time
+format is not configurable.
+
+persist
+("disk", bool, or None)
+
+Optional location to persist cached data to. Passing "disk" (or True)
+will persist the cached data to the local disk. None (or False) will disable
+persistence. The default is None.
+
+hash_funcs
+(dict or None)
+
+Mapping of types or fully qualified names to hash functions.
+This is used to override the behavior of the hasher inside Streamlit's
+caching mechanism: when the hasher encounters an object, it will first
+check to see if its type matches a key in this dict and, if so, will use
+the provided function to generate a hash for it. See below for an example
+of how this can be used.
+
+scope
+("global" or "session")
+
+The scope for the data cache. If this is "global" (default),
+the data is cached globally. If this is "session", the data is
+removed from the cache when the session disconnects.
+Because a session-scoped cache is cleared when a session disconnects,
+an unstable network connection can cause the cache to populate
+multiple times in a single session. If this is a problem, you might
+consider adjusting the server.websocketPingInterval
+configuration option.
+To set the persist parameter, use this command as follows:
+By default, all parameters to a cached function must be hashable.
+Any parameter whose name begins with _ will not be hashed. You can use
+this as an "escape hatch" for parameters that are not hashable:
+A cached function's cache can be procedurally cleared:
+To override the default hashing behavior, pass a custom hash function.
+You can do that by mapping a type (e.g. datetime.datetime) to a hash
+function (lambda dt: dt.isoformat()) like this:
+Alternatively, you can map the type's fully-qualified name
+(e.g. "datetime.datetime") to the hash function instead:
+st.cache_data implicitly uses the pickle module, which is known to be insecure. Anything your cached function returns is pickled and stored, then unpickled on retrieval. Ensure your cached functions return trusted values because it is possible to construct malicious pickle data that will execute arbitrary code during unpickling. Never load data that could have come from an untrusted source in an unsafe mode or that could have been tampered with. Only load data you trust.
+st.cache_data
+pickle
+st.cache_data.clear
+Clear all in-memory and on-disk data caches.
+ st.cache_data.clear()
+In the example below, pressing the "Clear All" button will clear memoized values from all functions decorated with @st.cache_data.
+@st.cache_data
+import streamlit as st
+
+@st.cache_data
+def square(x):
+    return x**2
+
+@st.cache_data
+def cube(x):
+    return x**3
+
+if st.button("Clear All"):
+    # Clear values from *all* all in-memory and on-disk data caches:
+    # i.e. clear values from both square and cube
+    st.cache_data.clear()
+
+CachedFunc.clear
+Clear the cached function's associated cache.
+If no arguments are passed, Streamlit will clear all values cached for
+the function. If arguments are passed, Streamlit will clear the cached
+value for these arguments only.
+ CachedFunc.clear(*args, **kwargs)
+
+*args
+(Any)
+
+Arguments of the cached functions.
+
+**kwargs
+(Any)
+
+Keyword arguments of the cached function.
+Using Streamlit commands in cached functions
+Static elements
+Since version 1.16.0, cached functions can contain Streamlit commands! For example, you can do this:
+@st.cache_data
+def get_api_data():
+    data = api.get(...)
+    st.success("Fetched data from API!")  # 👈 Show a success message
+    return data
+
+As we know, Streamlit only runs this function if it hasn’t been cached before. On this first run, the st.success message will appear in the app. But what happens on subsequent runs? It still shows up! Streamlit realizes that there is an st. command inside the cached function, saves it during the first run, and replays it on subsequent runs. Replaying static elements works for both caching decorators.
+st.success
+st.
+You can also use this functionality to cache entire parts of your UI:
+@st.cache_data
+def show_data():
+    st.header("Data analysis")
+    data = api.get(...)
+    st.success("Fetched data from API!")
+    st.write("Here is a plot of the data:")
+    st.line_chart(data)
+    st.write("And here is the raw data:")
+    st.dataframe(data)
+
+Input widgets
+You can also use interactive input widgets like st.slider or st.text_input in cached functions. Widget replay is an experimental feature at the moment. To enable it, you need to set the experimental_allow_widgets parameter:
+st.slider
+st.text_input
+experimental_allow_widgets
+@st.cache_data(experimental_allow_widgets=True)  # 👈 Set the parameter
+def get_data():
+    num_rows = st.slider("Number of rows to get")  # 👈 Add a slider
+    data = api.get(..., num_rows)
+    return data
+
+Streamlit treats the slider like an additional input parameter to the cached function. If you change the slider position, Streamlit will see if it has already cached the function for this slider value. If yes, it will return the cached value. If not, it will rerun the function using the new slider value.
+Using widgets in cached functions is extremely powerful because it lets you cache entire parts of your app. But it can be dangerous! Since Streamlit treats the widget value as an additional input parameter, it can easily lead to excessive memory usage. Imagine your cached function has five sliders and returns a 100 MB DataFrame. Then we’ll add 100 MB to the cache for every permutation of these five slider values – even if the sliders do not influence the returned data! These additions can make your cache explode very quickly. Please be aware of this limitation if you use widgets in cached functions. We recommend using this feature only for isolated parts of your UI where the widgets directly influence the cached return value.
+Support for widgets in cached functions is currently experimental. We may change or remove it anytime without warning. Please use it with care!
+Two widgets are currently not supported in cached functions: st.file_uploader and st.camera_input. We may support them in the future. Feel free to open a GitHub issue if you need them!
+st.file_uploader
+st.camera_input
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

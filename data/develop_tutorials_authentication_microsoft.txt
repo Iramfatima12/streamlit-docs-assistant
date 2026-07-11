@@ -1,0 +1,399 @@
+Use Microsoft Entra to authenticate users
+Microsoft Identity Platform is a service within Microsoft Entra that lets you build applications to authenticate users. Your applications can use personal, work, and school accounts managed by Microsoft.
+Prerequisites
+
+This tutorial requires the following Python libraries:
+Textstreamlit>=1.42.0
+Authlib>=1.3.2
+
+
+This tutorial requires the following Python libraries:
+streamlit>=1.42.0
+Authlib>=1.3.2
+
+
+You should have a clean working directory called your-repository.
+
+You should have a clean working directory called your-repository.
+your-repository
+
+You must have a Microsoft Azure account, which includes Microsoft Entra ID.
+
+You must have a Microsoft Azure account, which includes Microsoft Entra ID.
+Summary
+In this tutorial, you'll build an app that users can log in to with their personal Microsoft accounts. When they log in, they'll see a personalized greeting with their name and have the option to log out.
+Here's a look at what you'll build:
+.streamlit/secrets.toml
+.streamlit/secrets.toml
+[auth]
+redirect_uri = "http://localhost:8501/oauth2callback"
+cookie_secret = "xxx"
+client_id = "xxx"
+client_secret = "xxx"
+server_metadata_url = "https://login.microsoftonline.com/consumers/v2.0/.well-known/openid-configuration"
+
+app.py
+app.py
+import streamlit as st
+
+def login_screen():
+    st.header("This app is private.")
+    st.subheader("Please log in.")
+    st.button("Log in with Microsoft", on_click=st.login)
+
+if not st.user.is_logged_in:
+    login_screen()
+else:
+    st.header(f"Welcome, {st.user.name}!")
+    st.button("Log out", on_click=st.logout)
+
+Create a web application in Microsoft Entra ID
+Within Microsoft Entra ID in Azure, you'll need to register a new application and generate a secret needed to configure your app. In this example, your application will only accept personal Microsoft accounts, but you can optionally accept work and school accounts or restrict the application to your personal tenant. Microsoft Entra also lets you connect other, external identity providers.
+Register a new application
+
+Go to Microsoft Azure, and sign in to Microsoft.
+
+Go to Microsoft Azure, and sign in to Microsoft.
+
+At the top of the page among the services, select "Microsoft Entra ID."
+
+At the top of the page among the services, select "Microsoft Entra ID."
+
+In the left navigation, select "Manage" → "App registrations."
+
+In the left navigation, select "Manage" → "App registrations."
+
+At the top of the screen, select "New registration."
+
+At the top of the screen, select "New registration."
+
+Fill in a name for your application.
+The application name will be visible to your users within the authentication flow presented by Microsoft.
+
+Fill in a name for your application.
+The application name will be visible to your users within the authentication flow presented by Microsoft.
+
+Under "Supported account types," select "Personal Microsoft accounts only."
+
+Under "Supported account types," select "Personal Microsoft accounts only."
+
+Under "Redirect URI," select a "Web" platform, and enter your app's URL with the pathname oauth2callback.
+For example, if you are developing locally, enter http://localhost:8501/oauth2callback. If you are using a different port, change 8501 to match your port.
+
+Under "Redirect URI," select a "Web" platform, and enter your app's URL with the pathname oauth2callback.
+oauth2callback
+For example, if you are developing locally, enter http://localhost:8501/oauth2callback. If you are using a different port, change 8501 to match your port.
+http://localhost:8501/oauth2callback
+8501
+
+At the bottom of the screen, select "Register."
+Microsoft will redirect you to your new application, a resource within Azure.
+
+At the bottom of the screen, select "Register."
+Microsoft will redirect you to your new application, a resource within Azure.
+Gather your application's details
+
+To store your app information to use in later steps, open a text editor, or (even better) create a new item in a password locker.
+Always handle your app secrets securely. Remember to label the values as you paste them so you don't mix them up.
+
+To store your app information to use in later steps, open a text editor, or (even better) create a new item in a password locker.
+Always handle your app secrets securely. Remember to label the values as you paste them so you don't mix them up.
+
+Under "Essentials," copy the "Application (client) ID" into your text editor.
+This is your client_id.
+
+Under "Essentials," copy the "Application (client) ID" into your text editor.
+This is your client_id.
+client_id
+
+At the top of the page, select "Endpoints."
+
+At the top of the page, select "Endpoints."
+
+Copy the "OpenID Connect metadata document" into your text editor.
+This is your server_metadata_url.
+
+Copy the "OpenID Connect metadata document" into your text editor.
+This is your server_metadata_url.
+server_metadata_url
+
+In the left navigation, select "Manage" → "Certificates & secrets."
+
+In the left navigation, select "Manage" → "Certificates & secrets."
+
+Near the top, select "New client secret."
+
+Near the top, select "New client secret."
+
+Enter a description, and select an expiration time.
+The description is only used internally. You will use the generated secret to configure your Streamlit app, so choose a description that helps you remember where you use the secret.
+
+Enter a description, and select an expiration time.
+The description is only used internally. You will use the generated secret to configure your Streamlit app, so choose a description that helps you remember where you use the secret.
+
+At the bottom of the dialog, select "Add."
+It may take a few seconds for Azure to generate your secret.
+
+At the bottom of the dialog, select "Add."
+It may take a few seconds for Azure to generate your secret.
+
+Copy the "Value" into your text editor.
+This is your client_secret. Microsoft will hide the value after you leave Azure, so ensure that you securely store it somewhere now. If you lose your secret, you'll need to delete it from your configuration and generate a new one.
+
+Copy the "Value" into your text editor.
+This is your client_secret. Microsoft will hide the value after you leave Azure, so ensure that you securely store it somewhere now. If you lose your secret, you'll need to delete it from your configuration and generate a new one.
+client_secret
+Your client is ready to accept users.
+Build the example
+To create an app with user authentication, you'll need to configure your secrets and prompt your users to log in. You'll use secrets management to store the information from your client, and then create a simple app that welcomes your user by name after they log in.
+Configure your secrets
+
+In your_repository, create a .streamlit/secrets.toml file.
+
+In your_repository, create a .streamlit/secrets.toml file.
+your_repository
+.streamlit/secrets.toml
+
+Add secrets.toml to your .gitignore file.
+priority_highImportantNever commit secrets to your repository. For more information about .gitignore, see Ignoring files.
+
+Add secrets.toml to your .gitignore file.
+secrets.toml
+.gitignore
+Never commit secrets to your repository. For more information about .gitignore, see Ignoring files.
+.gitignore
+
+Generate a strong, random secret to use as your cookie secret.
+The cookie secret is used to sign each user's identity cookie, which Streamlit stores when they log in.
+
+Generate a strong, random secret to use as your cookie secret.
+The cookie secret is used to sign each user's identity cookie, which Streamlit stores when they log in.
+
+In .streamlit/secrets.toml, add your connection configuration:
+TOML [auth]
+ redirect_uri = "http://localhost:8501/oauth2callback"
+ cookie_secret = "xxx"
+ client_id = "xxx"
+ client_secret = "xxx"
+ server_metadata_url = "https://login.microsoftonline.com/consumers/v2.0/.well-known/openid-configuration"
+
+Replace the values of client_id, client_secret, and server_metadata_url with the values you copied into your text editor earlier. Replace the value of cookie_secret with the random secret you generated in the previous step.
+
+In .streamlit/secrets.toml, add your connection configuration:
+.streamlit/secrets.toml
+ [auth]
+ redirect_uri = "http://localhost:8501/oauth2callback"
+ cookie_secret = "xxx"
+ client_id = "xxx"
+ client_secret = "xxx"
+ server_metadata_url = "https://login.microsoftonline.com/consumers/v2.0/.well-known/openid-configuration"
+
+Replace the values of client_id, client_secret, and server_metadata_url with the values you copied into your text editor earlier. Replace the value of cookie_secret with the random secret you generated in the previous step.
+client_id
+client_secret
+server_metadata_url
+cookie_secret
+
+Save your secrets.toml file.
+
+Save your secrets.toml file.
+secrets.toml
+Initialize your app
+
+In your_repository, create a file named app.py.
+
+In your_repository, create a file named app.py.
+your_repository
+app.py
+
+In a terminal, change directories to your_repository, and start your app:
+Terminalstreamlit run app.py
+
+Your app will be blank because you still need to add code.
+
+In a terminal, change directories to your_repository, and start your app:
+your_repository
+streamlit run app.py
+
+Your app will be blank because you still need to add code.
+
+In app.py, write the following:
+Pythonimport streamlit as st
+
+
+In app.py, write the following:
+app.py
+import streamlit as st
+
+
+Save your app.py file, and view your running app.
+
+Save your app.py file, and view your running app.
+app.py
+
+In your app, select "Always rerun", or press the "A" key.
+Your preview will be blank but will automatically update as you save changes to app.py.
+
+In your app, select "Always rerun", or press the "A" key.
+Your preview will be blank but will automatically update as you save changes to app.py.
+app.py
+
+Return to your code.
+
+Return to your code.
+Log the user in and out
+
+Define a function that prompts the user to log in:
+Pythondef login_screen():
+    st.header("This app is private.")
+    st.subheader("Please log in.")
+    st.button("Log in with Microsoft", on_click=st.login)
+
+This function displays a short message and a button. Streamlit's login command is assigned to the button as a callback.
+push_pinNoteIf you don't want to use a callback, you can replace the last line with an equivalent if statement:Python-    st.button("Log in with Microsoft", on_click=st.login)
++    if st.button("Log in with Microsoft"):
++        st.login()
+
+
+Define a function that prompts the user to log in:
+def login_screen():
+    st.header("This app is private.")
+    st.subheader("Please log in.")
+    st.button("Log in with Microsoft", on_click=st.login)
+
+This function displays a short message and a button. Streamlit's login command is assigned to the button as a callback.
+If you don't want to use a callback, you can replace the last line with an equivalent if statement:
+if
+-    st.button("Log in with Microsoft", on_click=st.login)
++    if st.button("Log in with Microsoft"):
++        st.login()
+
+
+Conditioned on whether the user is logged in, call your function to prompt the user, or show their information:
+Pythonif not st.user.is_logged_in:
+    login_screen()
+else:
+    st.user
+
+Because st.user is a dict-like object in a line by itself, Streamlit magic displays it in your app.
+
+Conditioned on whether the user is logged in, call your function to prompt the user, or show their information:
+if not st.user.is_logged_in:
+    login_screen()
+else:
+    st.user
+
+Because st.user is a dict-like object in a line by itself, Streamlit magic displays it in your app.
+st.user
+
+Save your app.py file, and test your running app.
+In your live preview, when you log in to your app, the login button is replaced with the contents of your identity token. Observe the different values that are available from Microsoft. You can use these values to personalize your app for your users.
+
+Save your app.py file, and test your running app.
+app.py
+In your live preview, when you log in to your app, the login button is replaced with the contents of your identity token. Observe the different values that are available from Microsoft. You can use these values to personalize your app for your users.
+
+Return to your code.
+
+Return to your code.
+
+Replace st.user with a personalized greeting:
+Python=else:
+-    st.user
++    st.header(f"Welcome, {st.user.name}!")
+
+
+Replace st.user with a personalized greeting:
+st.user
+=else:
+-    st.user
++    st.header(f"Welcome, {st.user.name}!")
+
+
+Add a logout button:
+Python    st.button("Log out", on_click=st.logout)
+
+
+Add a logout button:
+    st.button("Log out", on_click=st.logout)
+
+
+Save your app.py file and test your running app.
+In your live preview, if you log out of your app, it will return to the login prompt.
+
+Save your app.py file and test your running app.
+app.py
+In your live preview, if you log out of your app, it will return to the login prompt.
+Deploy your app on Community Cloud
+When you are ready to deploy your app, you must update your application in Microsoft Azure and your secrets. The following steps describe how to deploy your app on Community Cloud.
+
+Add a requirements.txt file to your repository with the following lines:
+txtstreamlit>=1.42.0
+Authlib>=1.3.2
+
+This ensures that the correct Python dependencies are installed for your deployed app.
+
+Add a requirements.txt file to your repository with the following lines:
+requirements.txt
+streamlit>=1.42.0
+Authlib>=1.3.2
+
+This ensures that the correct Python dependencies are installed for your deployed app.
+
+Save your requirements.txt file.
+
+Save your requirements.txt file.
+requirements.txt
+
+Deploy your app, and copy your app's URL into your text editor.
+You'll use your app's URL to update your secrets and application configuration in the following steps. For more information about deploying an app on Community Cloud, see Deploy your app.
+
+Deploy your app, and copy your app's URL into your text editor.
+You'll use your app's URL to update your secrets and application configuration in the following steps. For more information about deploying an app on Community Cloud, see Deploy your app.
+
+In your app settings in Community Cloud, select "Secrets."
+
+In your app settings in Community Cloud, select "Secrets."
+
+Copy the contents of your local secrets.toml file, and paste them into your app settings.
+
+Copy the contents of your local secrets.toml file, and paste them into your app settings.
+secrets.toml
+
+Change your redirect_uri to reflect your deployed app's URL.
+For example, if your app is my_streamlit_app.streamlit.io, your redirect URI would be https://my_streamlit_app.streamlit.io/oauth2callback.
+
+Change your redirect_uri to reflect your deployed app's URL.
+redirect_uri
+For example, if your app is my_streamlit_app.streamlit.io, your redirect URI would be https://my_streamlit_app.streamlit.io/oauth2callback.
+my_streamlit_app.streamlit.io
+https://my_streamlit_app.streamlit.io/oauth2callback
+
+Save and close your settings.
+
+Save and close your settings.
+
+Return to your application in Microsoft Azure.
+If you've closed Microsoft Azure and need to navigate back to your application, go to your Azure portal → Microsoft Entra ID → App registrations, and select it from the list.
+
+Return to your application in Microsoft Azure.
+If you've closed Microsoft Azure and need to navigate back to your application, go to your Azure portal → Microsoft Entra ID → App registrations, and select it from the list.
+
+In the left navigation, select "Authentication."
+
+In the left navigation, select "Authentication."
+
+Under "Platform configurations" → "Web," add or update a URI to match your new redirect_uri.
+
+Under "Platform configurations" → "Web," add or update a URI to match your new redirect_uri.
+redirect_uri
+
+At the bottom of the page, select "Save."
+
+At the bottom of the page, select "Save."
+
+Open your deployed app, and test it.
+
+Open your deployed app, and test it.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

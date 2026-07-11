@@ -1,0 +1,16 @@
+@streamlit/component-v2-lib
+@streamlit/component-v2-lib
+The @streamlit/component-v2-lib package provides TypeScript type definitions and utilities for building Streamlit custom components using the v2 API.
+@streamlit/component-v2-lib
+Installation
+Install the package from npm:
+npm i @streamlit/component-v2-lib
+
+Package Information
+Package name: @streamlit/component-v2-lib
+@streamlit/component-v2-lib
+Registry: npm
+Purpose: TypeScript type aliases and utilities for custom components v2
+This package enables type-safe development when creating custom Streamlit components with modern JavaScript frameworks.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

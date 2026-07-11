@@ -1,0 +1,37 @@
+This is an experimental feature. Experimental features and their APIs may change or be removed at any time. To learn more, click here.
+This page only contains information on the st.connections.ExperimentalBaseConnection class. For a deeper dive into creating and managing data connections within Streamlit apps, read Connecting to data.
+st.connections.ExperimentalBaseConnection
+st.connections.ExperimentalBaseConnection
+st.connections.ExperimentalBaseConnection was deprecated in version 1.28.0. Use st.connections.BaseConnection instead.
+st.connections.ExperimentalBaseConnection
+st.connections.BaseConnection
+The abstract base class that all Streamlit Connections must inherit from.
+This base class provides connection authors with a standardized way to hook into the
+st.connection() factory function: connection authors are required to provide an
+implementation for the abstract method _connect in their subclasses.
+Additionally, it also provides a few methods/properties designed to make
+implementation of connections more convenient. See the docstrings for each of the
+methods of this class for more information
+By default, BaseConnection is a global-scoped connection. It has a class
+method BaseConnection.scope() that returns "global". To implement a session-scoped
+connection, override this method to return "session" in your subclass.
+Note
+While providing an implementation of _connect is technically all that's
+required to define a valid connection, connections should also provide the user
+with context-specific ways of interacting with the underlying connection object.
+For example, the first-party SQLConnection provides a query() method for
+reads and a session property for more complex operations.
+ st.connections.ExperimentalBaseConnection(connection_name, **kwargs)
+
+close()
+
+A function to invoke when this connection needs to be cleaned up.
+
+reset()
+
+Reset this connection so that it gets reinitialized the next time it's used.
+st.connections.ExperimentalBaseConnection.reset
+This method does not exist in version 1.58.0 of Streamlit.
+1.58.0
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

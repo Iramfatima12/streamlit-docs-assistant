@@ -1,0 +1,5 @@
+st.experimental_rerun
+This method does not exist in version 1.58.0 of Streamlit.
+1.58.0
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

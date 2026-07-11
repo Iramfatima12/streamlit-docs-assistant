@@ -1,0 +1,49 @@
+st.write_stream
+Stream a generator, iterable, or stream-like sequence to the app.
+st.write_stream iterates through the given sequences and writes all
+chunks to the app. String chunks will be written using a typewriter effect.
+Other data types will be written using st.write.
+ st.write_stream(stream, *, cursor=None)
+
+stream
+(Callable, Generator, Iterable, OpenAI Stream, or LangChain Stream)
+
+The generator or iterable to stream.
+If you pass an async generator, Streamlit will internally convert
+it to a sync generator. If the generator depends on a cached object
+with async references, this can raise an error.
+Note
+To use additional LLM libraries, you can create a wrapper to
+manually define a generator function and include custom output
+parsing.
+
+cursor
+(str or None)
+
+A string to append to text as it's being written. If this is
+None (default), no cursor is shown. Otherwise, the string is
+rendered as Markdown and appears as a cursor at the end of the
+streamed text. For example, you can use an emoji, emoji shortcode,
+or Material icon.
+The first line of the cursor string can contain GitHub-flavored
+Markdown of the following types: Bold, Italics, Strikethroughs,
+Inline Code, Links, and Images. Images display like icons, with a
+max height equal to the font height. If you pass a multiline
+string, additional lines display after the text with the full
+Markdown rendering capabilities of st.markdown.
+See the body parameter of st.markdown for additional,
+supported Markdown directives.
+(str or list)
+The full response. If the streamed output only contains text, this
+is a string. Otherwise, this is a list of all the streamed objects.
+The return value is fully compatible as input for st.write.
+You can pass an OpenAI stream as shown in our tutorial, Build a basic LLM chat app. Alternatively,
+you can pass a generic generator function as input:
+If your stream object is not compatible with st.write_stream, define a wrapper around your stream object to create a compatible generator function.
+st.write_stream
+for chunk in unsupported_stream:
+    yield preprocess(chunk)
+
+For an example, see how we use Replicate with Snowflake Arctic in this code.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

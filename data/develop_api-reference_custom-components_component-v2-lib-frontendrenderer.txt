@@ -1,0 +1,13 @@
+FrontendRenderer
+The Streamlit v2 component signature.
+This type represents the function signature for the default export from your component's JavaScript or TypeScript code. This function gets called by Streamlit when your component is mounted in the frontend, and it receives all the necessary arguments to build and manage your component's UI and state.
+ FrontendRenderer<TState extends FrontendState = FrontendState, TData = unknown> = (componentArgs: FrontendRendererArgs<TState, TData>) => CleanupFunction | void
+
+FrontendRendererArgs
+(FrontendRendererArgs<TState, TData>)
+
+The inputs and utilities provided by Streamlit to your component.
+(CleanupFunction | void)
+An optional cleanup function that Streamlit will call when the component is unmounted.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

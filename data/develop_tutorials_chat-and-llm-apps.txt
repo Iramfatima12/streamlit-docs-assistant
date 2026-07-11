@@ -1,0 +1,9 @@
+Build LLM apps
+Build a simple OpenAI chat app to get started with Streamlit's chat elements.
+Build a chat app using the LangChain framework with OpenAI.
+Buid a chat app and let users rate the responses.
+(thumb_up
+thumb_down)
+Build a chat app with response validation. Let users correct or edit the responses.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

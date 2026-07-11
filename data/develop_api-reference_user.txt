@@ -1,0 +1,17 @@
+Authentication
+Streamlit provides native support for user authentication so you can personalize your apps. You can also directly read headers and cookies.
+st.login() starts an authentication flow with an identity provider.
+st.login()
+st.login()
+
+st.logout() removes a user's identity information.
+st.logout()
+st.logout()
+
+st.user returns information about a logged-in user.
+st.user
+if st.user.is_logged_in:
+  st.write(f"Welcome back, {st.user.name}!")
+
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

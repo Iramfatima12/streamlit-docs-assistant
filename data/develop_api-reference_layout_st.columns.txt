@@ -1,0 +1,78 @@
+st.columns
+Insert containers laid out as side-by-side columns.
+Inserts a number of multi-element containers laid out side-by-side and
+returns a list of container objects.
+To add elements to the returned containers, you can use the with notation
+(preferred) or just call methods directly on the returned object. See
+examples below.
+Note
+To follow best design practices and maintain a good appearance on
+all screen sizes, don't nest columns more than once.
+ st.columns(spec, *, gap="small", vertical_alignment="top", border=False, width="stretch")
+
+spec
+(int or Iterable of numbers)
+
+Controls the number and width of columns to insert. Can be one of:
+An integer that specifies the number of columns. All columns have equal
+width in this case.
+An Iterable of numbers (int or float) that specify the relative width of
+each column. E.g. [0.7, 0.3] creates two columns where the first
+one takes up 70% of the available with and the second one takes up 30%.
+Or [1, 2, 3] creates three columns where the second one is two times
+the width of the first one, and the third one is three times that width.
+
+gap
+("xxsmall", "xsmall", "small", "medium", "large", "xlarge", "xxlarge", or None)
+
+The size of the gap between the columns. This can be one of the
+following:
+"xxsmall": 0.25rem gap between the columns.
+"xsmall": 0.5rem gap between the columns.
+"small" (default): 1rem gap between the columns.
+"medium": 2rem gap between the columns.
+"large": 4rem gap between the columns.
+"xlarge": 6rem gap between the columns.
+"xxlarge": 8rem gap between the columns.
+None: No gap between the columns.
+The rem unit is relative to the theme.baseFontSize
+configuration option.
+
+vertical_alignment
+("top", "center", or "bottom")
+
+The vertical alignment of the content inside the columns. The
+default is "top".
+
+border
+(bool)
+
+Whether to show a border around the column containers. If this is
+False (default), no border is shown. If this is True, a
+border is shown around each column.
+
+width
+("stretch" or int)
+
+The width of the column group. This can be one of the following:
+"stretch" (default): The width of the column group matches the
+width of the parent container.
+An integer specifying the width in pixels: The column group has a
+fixed width. If the specified width is greater than the width of
+the parent container, the width of the column group matches the
+width of the parent container.
+(list of containers)
+A list of container objects.
+Example 1: Use context management
+You can use the with statement to insert any element into a column:
+Example 2: Use commands as container methods
+You can just call methods directly on the returned objects:
+Example 3: Align widgets
+Use vertical_alignment="bottom" to align widgets.
+Example 4: Use vertical alignment to create grids
+Adjust vertical alignment to customize your grid layouts.
+Example 5: Add borders
+Add borders to your columns instead of nested containers for consistent
+heights.
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.

@@ -1,0 +1,294 @@
+Learn more in our Dataframes guide and check out our tutorial, Get dataframe row-selections from users.
+st.dataframe
+Display a dataframe as an interactive table.
+This command works with a wide variety of collection-like and
+dataframe-like object types.
+ st.dataframe(data=None, width="stretch", height="auto", *, use_container_width=None, hide_index=None, column_order=None, column_config=None, key=None, on_select="ignore", selection_mode="multi-row", selection_default=None, row_height=None, placeholder=None)
+
+data
+(dataframe-like, collection-like, or None)
+
+The data to display.
+Dataframe-like objects include dataframe and series objects from
+popular libraries like Dask, Modin, Numpy, pandas, Polars, PyArrow,
+Snowpark, Xarray, and more. You can use database cursors and
+clients that comply with the
+Python Database API Specification v2.0 (PEP 249). Additionally, you can use
+anything that supports the Python dataframe interchange protocol.
+For example, you can use the following:
+pandas.DataFrame, pandas.Series, pandas.Index,
+pandas.Styler, and pandas.Array
+polars.DataFrame, polars.LazyFrame, and polars.Series
+snowflake.snowpark.dataframe.DataFrame,
+snowflake.snowpark.table.Table
+If a data type is not recognized, Streamlit will convert the object
+to a pandas.DataFrame or pyarrow.Table using a
+.to_pandas() or .to_arrow() method, respectively, if
+available.
+If data is a pandas.Styler, it will be used to style its
+underlying pandas.DataFrame. Streamlit supports custom cell
+values, colors, and font weights. It does not support some of the
+more exotic styling options, like bar charts, hovering, and
+captions. For these styling options, use column configuration
+instead. Text and number formatting from column_config always
+takes precedence over text and number formatting from pandas.Styler.
+Collection-like objects include all Python-native Collection
+types, such as dict, list, and set.
+If data is None, Streamlit renders an empty table.
+
+width
+("stretch", "content", or int)
+
+The width of the dataframe element. This can be one of the following:
+"stretch" (default): The width of the element matches the
+width of the parent container.
+"content": The width of the element matches the width of its
+content, but doesn't exceed the width of the parent container.
+An integer specifying the width in pixels: The element has a
+fixed width. If the specified width is greater than the width of
+the parent container, the width of the element matches the width
+of the parent container.
+
+height
+("auto", "content", "stretch", or int)
+
+The height of the dataframe element. This can be one of the following:
+"auto" (default): Streamlit sets the height to show at most
+ten rows.
+"content": The height of the element matches the height of
+its content. The height is capped at 10,000 pixels to prevent
+performance issues with very large dataframes.
+"stretch": The height of the element expands to fill the
+available vertical space in its parent container. When multiple
+elements with stretch height are in the same container, they
+share the available vertical space evenly. The dataframe will
+maintain a minimum height to display up to three rows, but
+otherwise won't exceed the available height in its parent
+container.
+An integer specifying the height in pixels: The element has a
+fixed height.
+Vertical scrolling within the dataframe element is enabled when the
+height does not accommodate all rows.
+
+use_container_width
+(bool)
+
+use_container_width is deprecated and will be removed in a
+future release. For use_container_width=True, use
+width="stretch".
+Whether to override width with the width of the parent
+container. If this is True (default), Streamlit sets the width
+of the dataframe to match the width of the parent container. If
+this is False, Streamlit sets the dataframe's width according
+to width.
+
+hide_index
+(bool or None)
+
+Whether to hide the index column(s). If hide_index is None
+(default), the visibility of index columns is automatically
+determined based on the data and other configurations.
+
+column_order
+(Iterable[str] or None)
+
+The ordered list of columns to display. If this is None
+(default), Streamlit displays all columns in the order inherited
+from the underlying data structure. If this is a list, the
+indicated columns will display in the order they appear within the
+list. Columns may be omitted or repeated within the list.
+For example, column_order=("col2", "col1") will display
+"col2" first, followed by "col1", and will hide all other
+non-index columns.
+column_order does not accept positional column indices and
+can't move the index column(s).
+Note
+Columns omitted from column_order are hidden by default
+but can still be shown by the user via the column visibility
+menu in the table toolbar. If a column contains sensitive data
+that should not be exposed to the user, remove it from the
+data before passing it to the function.
+
+column_config
+(dict or None)
+
+Configuration to customize how columns are displayed. If this is
+None (default), columns are styled based on the underlying data
+type of each column.
+Column configuration can modify column names, visibility, type,
+width, format, and more. If this is a dictionary, the keys are
+column names (strings) and/or positional column indices (integers),
+and the values are one of the following:
+None to hide the column. Hidden columns can still be shown
+by the user via the table toolbar.
+A string to set the display label of the column.
+One of the column types defined under st.column_config. For
+example, to show a column as dollar amounts, use
+st.column_config.NumberColumn("Dollar values", format="$ %d").
+See more info on the available column types and config options
+here.
+To configure the index column(s), use "_index" as the column
+name, or use a positional column index where 0 refers to the
+first index column.
+
+key
+(str, int, or None)
+
+An optional string to use for giving this element a stable
+identity. If this is None (default), the element's identity
+will be determined based on the values of the other parameters.
+If selections are activated, a key lets you read or update the
+selection state via st.session_state[key]. The value in
+Session State must be a dictionary consistent with the
+DataframeState schema. For more details, see Widget behavior.
+Additionally, if key is provided, it will be used as a
+CSS class name prefixed with st-key-.
+
+on_select
+("ignore" or "rerun" or callable)
+
+How the dataframe should respond to user selection events. This
+controls whether or not the dataframe behaves like an input widget.
+on_select can be one of the following:
+"ignore" (default): Streamlit will not react to any selection
+events in the dataframe. The dataframe will not behave like an
+input widget.
+"rerun": Streamlit will rerun the app when the user selects
+rows, columns, or cells in the dataframe. In this case,
+st.dataframe will return the selection data as a dictionary.
+A callable: Streamlit will rerun the app and execute the
+callable as a callback function before the rest of the app.
+In this case, st.dataframe will return the selection data
+as a dictionary.
+
+selection_mode
+("single-row", "single-row-required", "multi-row",             "single-column", "multi-column", "single-cell", "multi-cell",             or Iterable of these)
+
+The types of selections Streamlit should allow when selections are
+enabled with on_select. This can be one of the following:
+"multi-row" (default): Multiple rows can be selected at a time.
+"single-row": Only one row can be selected at a time.
+"single-row-required": Exactly one row must always be selected
+(radio-like behavior). Auto-selects the first row if no default
+is given.
+"multi-column": Multiple columns can be selected at a time.
+"single-column": Only one column can be selected at a time.
+"multi-cell": A rectangular range of cells can be selected.
+"single-cell": Only one cell can be selected at a time.
+An Iterable of the above options: The table will allow
+selection based on the modes specified. For example, to allow the
+user to select multiple rows and multiple cells, use
+["multi-row", "multi-cell"].
+When column selections are enabled, column sorting is disabled.
+
+selection_default
+(dict or None)
+
+The default selection state to apply on first render when selections
+are activated and no prior selection is stored. This uses the same
+schema as st.session_state[key] for selections, for example:
+{"selection": {"rows": [0, 2]}}.
+selection_default is only applied when on_select is not
+"ignore". It does not override user selections on subsequent
+runs, and multi-cell selections cannot be set programmatically.
+
+row_height
+(int or None)
+
+The height of each row in the dataframe in pixels. If row_height
+is None (default), Streamlit will use a default row height,
+which fits one line of text.
+
+placeholder
+(str or None)
+
+The text that should be shown for missing values. If this is
+None (default), missing values are displayed as "None". To
+leave a cell empty, use an empty string (""). Other common
+values are "null", "NaN" and "-".
+(element or dict)
+If on_select is "ignore" (default), this command returns an
+internal placeholder for the dataframe element. Otherwise, this
+command returns a dictionary-like object that supports both key and
+attribute notation. The attributes are described by the
+DataframeState dictionary schema.
+Example 1: Display a dataframe
+Example 2: Use Pandas Styler
+You can also pass a Pandas Styler object to change the style of
+the rendered DataFrame:
+Example 3: Use column configuration
+You can customize a dataframe via column_config, hide_index, or column_order.
+Example 4: Customize your index
+You can use column configuration to format your index.
+Dataframe selections
+DataframeState
+The schema for the dataframe event state.
+The event state is stored in a dictionary-like object that supports both
+key and attribute notation. Event states can be programmatically set
+through session state by assigning a dictionary with the same schema to the
+widget's key, e.g.,
+st.session_state["my_key"] = {"selection": {"rows": [0, 2]}}.
+Only selection events are supported at this time.
+
+selection
+(dict)
+
+The state of the on_select event. This attribute returns a
+dictionary-like object that supports both key and attribute notation.
+The attributes are described by the DataframeSelectionState
+dictionary schema.
+DataframeSelectionState
+The schema for the dataframe selection state.
+The selection state is stored in a dictionary-like object that supports both
+key and attribute notation. Selection states can be programmatically set
+through Session State by assigning a DataframeSelectionState dictionary
+to the "selection" key of a DataframeState dictionary.
+Programmatic selection is supported for all selection modes
+except "multi-cell". If "single-cell" isn't included in the
+selection modes of the dataframe, programmatic cell selections are ignored.
+Warning
+If a user sorts a dataframe, row selections will be reset. If your
+users need to sort and filter the dataframe to make selections, direct
+them to use the search function in the dataframe toolbar instead.
+
+rows
+(list[int])
+
+The selected rows, identified by their integer position. The integer
+positions match the original dataframe, even if the user sorts the
+dataframe in their browser. For a pandas.DataFrame, you can
+retrieve data from its integer position using methods like .iloc[]
+or .iat[].
+
+columns
+(list[str])
+
+The selected columns, identified by their names.
+
+cells
+(list[tuple[int, str]])
+
+The selected cells, provided as a tuple of row integer position
+and column name. For example, the first cell in a column named "col 1"
+is represented as (0, "col 1"). Cells within index columns are not
+returned.
+Example 1: Enable dataframe selections
+The following example has multi-row and multi-column selections enabled.
+Try selecting some rows. To select multiple columns, hold CMD (macOS)
+or Ctrl (Windows) while selecting columns. Hold Shift to select a
+range of columns.
+Example 2: Programmatically set selections
+To programmatically set dataframe selections, assign a key to your
+dataframe and set the selection through Session State.
+DeltaGenerator.add_rows
+This method does not exist in version 1.58.0 of Streamlit.
+1.58.0
+Interactivity
+Dataframes displayed with st.dataframe are interactive. End users can sort, resize, search, and copy data to their clipboard. For on overview of features, read our Dataframes guide.
+st.dataframe
+Configuring columns
+You can configure the display and editing behavior of columns in st.dataframe and st.data_editor via the Column configuration API. We have developed the API to let you add images, charts, and clickable URLs in dataframe and data editor columns. Additionally, you can make individual columns editable, set columns as categorical and specify which options they can take, hide the index of the dataframe, and much more.
+st.dataframe
+st.data_editor
+Still have questions?
+Our forums are full of helpful information and Streamlit experts.
